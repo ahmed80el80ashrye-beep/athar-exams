@@ -1,0 +1,447 @@
+@import "tailwindcss";
+
+:root {
+  --athar-night: #011c10;
+  --athar-forest: #02321d;
+  --athar-emerald: #07482a;
+  --athar-mint-tint: #edf2ed;
+  --athar-ivory: #f5f6f2;
+  --athar-gold: #c9a452;
+  --athar-gold-bright: #e6c675;
+  --athar-gold-deep: #967527;
+  --athar-surface: #ffffff;
+  --athar-line: #dfe5de;
+  --athar-ink: #072316;
+  --athar-muted: #586960;
+}
+
+@layer base {
+  body {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    background-color: var(--athar-night);
+    color: var(--athar-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Deep 3D-lit emerald hero backdrop */
+.athar-hero-bg {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(230, 198, 117, 0.14) 0%, transparent 42%),
+    radial-gradient(ellipse 95% 65% at 50% 0%, #0d5e37 0%, #03351f 48%, #011c10 100%);
+  position: relative;
+}
+
+/* Soft serene ivory result backdrop */
+.athar-result-bg {
+  background:
+    radial-gradient(ellipse 100% 340px at 50% 0%, rgba(2, 50, 29, 0.06) 0%, transparent 70%),
+    linear-gradient(180deg, #f3f5f1 0%, #f7f8f5 100%);
+}
+
+/* Subtle architectural grid for hero depth */
+.athar-grid-overlay {
+  background-image:
+    linear-gradient(rgba(230, 198, 117, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230, 198, 117, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 28%, black 15%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 28%, black 15%, transparent 90%);
+}
+
+/* Deep 3D perspective animated stage behind logo & name */
+.athar-3d-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 820px;
+}
+
+.athar-3d-grid-plane {
+  position: absolute;
+  left: -35%;
+  right: -35%;
+  bottom: -28%;
+  height: 120%;
+  background-image:
+    linear-gradient(rgba(230, 198, 117, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230, 198, 117, 0.11) 1px, transparent 1px);
+  background-size: 54px 54px;
+  transform-origin: 50% 100%;
+  transform: rotateX(68deg) translateY(0);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 95%);
+  animation: grid-drift-3d 12s linear infinite;
+}
+
+.athar-3d-grid-plane-header {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -45%;
+  height: 165%;
+  background-image:
+    linear-gradient(rgba(230, 198, 117, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230, 198, 117, 0.09) 1px, transparent 1px);
+  background-size: 40px 40px;
+  transform-origin: 50% 100%;
+  transform: rotateX(66deg) translateY(0);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 92%);
+  animation: grid-drift-3d-sm 14s linear infinite;
+}
+
+.athar-3d-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(230, 198, 117, 0.22);
+  box-shadow: 0 0 32px rgba(230, 198, 117, 0.08) inset;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.athar-3d-ring-1 {
+  width: 340px;
+  height: 340px;
+  top: 22px;
+  left: 50%;
+  margin-left: -170px;
+  animation: orbit-tilt-1 18s ease-in-out infinite;
+}
+
+.athar-3d-ring-2 {
+  width: 470px;
+  height: 470px;
+  top: -40px;
+  left: 50%;
+  margin-left: -235px;
+  border-style: dashed;
+  border-color: rgba(230, 198, 117, 0.16);
+  animation: orbit-tilt-2 26s linear infinite;
+}
+
+.athar-3d-ring-hdr {
+  width: 220px;
+  height: 220px;
+  top: 50%;
+  left: 50%;
+  margin-top: -110px;
+  margin-left: -110px;
+  border-color: rgba(230, 198, 117, 0.2);
+  animation: orbit-tilt-1 16s ease-in-out infinite;
+}
+
+.athar-3d-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(2px);
+  background: radial-gradient(circle at 35% 30%, rgba(246, 227, 168, 0.55) 0%, rgba(201, 164, 82, 0.12) 55%, transparent 80%);
+  will-change: transform, opacity;
+}
+
+.athar-3d-orb-1 {
+  width: 140px;
+  height: 140px;
+  top: 10%;
+  right: 8%;
+  animation: orb-depth-float 9s ease-in-out infinite;
+}
+
+.athar-3d-orb-2 {
+  width: 110px;
+  height: 110px;
+  top: 32%;
+  left: 6%;
+  animation: orb-depth-float 11s ease-in-out infinite reverse;
+}
+
+.athar-3d-orb-3 {
+  width: 76px;
+  height: 76px;
+  top: 14%;
+  left: 22%;
+  animation: orb-depth-float 7.5s ease-in-out infinite 1.5s;
+}
+
+@keyframes grid-drift-3d {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 54px;
+  }
+}
+
+@keyframes grid-drift-3d-sm {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 40px;
+  }
+}
+
+@keyframes orbit-tilt-1 {
+  0%, 100% {
+    transform: rotateX(68deg) rotateY(-12deg) rotateZ(0deg) scale(1);
+  }
+  50% {
+    transform: rotateX(60deg) rotateY(14deg) rotateZ(180deg) scale(1.06);
+  }
+}
+
+@keyframes orbit-tilt-2 {
+  0% {
+    transform: rotateX(72deg) rotateY(10deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(72deg) rotateY(10deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orb-depth-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-12px, -22px, 40px) scale(1.18);
+    opacity: 0.85;
+  }
+}
+
+/* Tactile 3D surfaces */
+.card-3d-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbf9 100%);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.9) inset,
+    0 8px 0 #d5dcd5,
+    0 24px 55px -12px rgba(0, 0, 0, 0.58),
+    0 40px 80px -24px rgba(0, 0, 0, 0.45);
+}
+
+.card-3d-surface {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcfa 100%);
+  border: 1px solid #e2e7e1;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 5px 0 rgba(215, 223, 214, 0.85),
+    0 14px 28px -14px rgba(2, 50, 29, 0.16);
+}
+
+.card-3d-exam {
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdfb 100%);
+  border: 1px solid #e3e8e2;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 4px 0 rgba(218, 226, 217, 0.9),
+    0 12px 24px -14px rgba(2, 50, 29, 0.14);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.card-3d-exam:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 6px 0 rgba(208, 218, 207, 0.95),
+    0 18px 34px -16px rgba(2, 50, 29, 0.2);
+}
+
+/* 3D beveled metallic gold button */
+.btn-3d-gold {
+  background: linear-gradient(180deg, #edd082 0%, #d4af55 55%, #c59b3e 100%);
+  color: #062214;
+  box-shadow:
+    0 1px 0 rgba(255, 248, 220, 0.7) inset,
+    0 5px 0 #8d6e22,
+    0 14px 28px -8px rgba(197, 155, 62, 0.45);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.btn-3d-gold-pair {
+  background: linear-gradient(180deg, #f0d58a 0%, #d4af55 58%, #c59b3e 100%);
+  color: #062214;
+  box-shadow:
+    0 1px 0 rgba(255, 248, 220, 0.72) inset,
+    0 4px 0 #8d6e22,
+    0 10px 20px -8px rgba(141, 110, 34, 0.4);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.btn-3d-gold-pair:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-3d-gold-pair:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 rgba(255, 248, 220, 0.5) inset,
+    0 1px 0 #8d6e22;
+}
+
+.btn-3d-gold:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 248, 220, 0.8) inset,
+    0 6px 0 #8d6e22,
+    0 18px 32px -8px rgba(197, 155, 62, 0.55);
+}
+
+.btn-3d-gold:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 rgba(255, 248, 220, 0.5) inset,
+    0 1px 0 #8d6e22,
+    0 6px 14px -6px rgba(197, 155, 62, 0.4);
+}
+
+/* 3D beveled emerald button */
+.btn-3d-emerald {
+  background: linear-gradient(180deg, #0b5a36 0%, #033b22 100%);
+  color: #ffffff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 4px 0 #012012,
+    0 10px 20px -8px rgba(2, 50, 29, 0.38);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.btn-3d-emerald:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-3d-emerald:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 1px 0 #012012;
+}
+
+/* 3D white tactile secondary button */
+.btn-3d-white {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f6f3 100%);
+  color: #072316;
+  border: 1px solid #d5ddd5;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 4px 0 #d4dcd3,
+    0 8px 16px -10px rgba(2, 50, 29, 0.16);
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.btn-3d-white:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-3d-white:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #d4dcd3;
+}
+
+/* 3D numbered badge */
+.badge-3d-emerald {
+  background: radial-gradient(circle at 32% 28%, #167a4d 0%, #064427 55%, #022616 100%);
+  box-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.25) inset,
+    0 4px 10px -2px rgba(2, 50, 29, 0.45);
+}
+
+/* 3D gold bezel for Athar logo */
+.logo-bezel-3d {
+  background: conic-gradient(
+    from 135deg,
+    #f2d88d 0deg,
+    #b68d34 65deg,
+    #f6e3a8 130deg,
+    #8c6b20 215deg,
+    #ebd080 285deg,
+    #b68d34 360deg
+  );
+  box-shadow:
+    0 2px 3px rgba(255, 248, 220, 0.55) inset,
+    0 -2px 5px rgba(92, 68, 16, 0.5) inset,
+    0 4px 0 rgba(92, 68, 16, 0.65),
+    0 20px 40px -10px rgba(0, 0, 0, 0.6),
+    0 0 48px rgba(230, 198, 117, 0.22);
+}
+
+.logo-bezel-sm {
+  background: linear-gradient(145deg, #f2d88d 0%, #c9a452 50%, #967527 100%);
+  box-shadow:
+    0 1px 2px rgba(255, 248, 220, 0.5) inset,
+    0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .athar-3d-grid-plane,
+  .athar-3d-grid-plane-header,
+  .athar-3d-ring-1,
+  .athar-3d-ring-2,
+  .athar-3d-ring-hdr,
+  .athar-3d-orb-1,
+  .athar-3d-orb-2,
+  .athar-3d-orb-3 {
+    animation: none;
+  }
+  .card-3d-exam,
+  .btn-3d-gold,
+  .btn-3d-emerald,
+  .btn-3d-white {
+    transition: none;
+  }
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body,
+  .athar-hero-bg,
+  .athar-result-bg {
+    background: #ffffff !important;
+    color: #072316 !important;
+  }
+  .athar-grid-overlay,
+  .no-print {
+    display: none !important;
+  }
+  .card-3d-surface,
+  .card-3d-exam {
+    box-shadow: none !important;
+    border: 1px solid #d5ddd5 !important;
+    transform: none !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
