@@ -37,7 +37,7 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col antialiased overflow-x-hidden ${
+      className={`min-h-screen flex flex-col antialiased overflow-x-hidden print:min-h-0 print:block ${
         isResultView ? 'athar-result-bg' : 'athar-hero-bg'
       }`}
       dir="rtl"
@@ -55,7 +55,7 @@ export default function App() {
       )}
 
       <main
-        className={`relative z-10 flex-1 ${
+        className={`relative z-10 flex-1 print:flex-none ${
           isResultView
             ? 'w-full'
             : 'flex items-center justify-center px-4 pt-8 pb-6 sm:py-10'
@@ -80,8 +80,8 @@ export default function App() {
       </main>
 
       {/* Signature Attribution */}
-      <footer className="relative z-10 pb-8 pt-6 px-4 text-center print:pt-3 print:pb-0">
-        <div className="max-w-xs mx-auto flex items-center gap-3 mb-2.5">
+      <footer className="relative z-10 pb-8 pt-6 px-4 text-center print:pt-4 print:pb-0 print:break-inside-avoid">
+        <div className="max-w-xs mx-auto flex items-center gap-3 mb-2.5 print:mb-1.5">
           <div className="h-px flex-1 bg-gradient-to-l from-[#C89F3F]/65 to-transparent" />
           <span className="text-[11px] font-bold text-[#96701E] tracking-wide">
             تنفيذ وتطوير
@@ -89,10 +89,10 @@ export default function App() {
           <div className="h-px flex-1 bg-gradient-to-r from-[#C89F3F]/65 to-transparent" />
         </div>
 
-        <p className="text-sm sm:text-base font-extrabold tracking-wide text-[#082D1E]">
+        <p className="text-sm sm:text-base print:text-[13px] font-extrabold tracking-wide text-[#082D1E]">
           Eng. <span className="text-[#9E761F]">أحمد العشري</span>
         </p>
-        <p className="text-xs font-medium text-[#4E6559] mt-0.5">
+        <p className="text-xs print:text-[11px] font-medium text-[#4E6559] mt-0.5">
           مؤسس منصة أثر التعليمية
         </p>
       </footer>

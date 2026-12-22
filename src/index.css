@@ -397,10 +397,13 @@
 }
 
 @media print {
+  html,
   body,
   .athar-hero-bg,
   .athar-header-bright,
   .athar-result-bg {
+    height: auto !important;
+    min-height: 0 !important;
     background: #ffffff !important;
     color: #082d1e !important;
     -webkit-print-color-adjust: exact;
