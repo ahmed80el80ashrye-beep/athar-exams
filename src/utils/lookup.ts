@@ -1,4 +1,4 @@
-import { ExamEntry, LookupResult, SeatAllocation } from '../types';
+import { BacklogBlock, ExamEntry, LookupResult, SeatAllocation } from '../types';
 
 interface ScheduleDataset {
   meta: {
@@ -9,6 +9,19 @@ interface ScheduleDataset {
   };
   allocations: SeatAllocation[];
   exams: ExamEntry[];
+  backlogBlocks?: BacklogBlock[];
+}
+
+export class SeatNotFoundError extends Error {
+  seatNo: number;
+  backlogBlocks: BacklogBlock[];
+
+  constructor(seatNo: number, backlogBlocks: BacklogBlock[]) {
+    super(`رقم الجلوس (${seatNo}) غير مدرج في الجداول الرقمية المسجلة حالياً.`);
+    this.name = 'SeatNotFoundError';
+    this.seatNo = seatNo;
+    this.backlogBlocks = backlogBlocks;
+  }
 }
 
 let cachedDataset: ScheduleDataset | null = null;
@@ -61,7 +74,7 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
   const match = db.allocations.find(a => seatNum >= a.fromSeat && seatNum <= a.toSeat);
 
   if (!match) {
-    throw new Error(`رقم الجلوس (${seatNum}) غير موجود في الجداول المسجلة حالياً.`);
+    throw new SeatNotFoundError(seatNum, db.backlogBlocks ?? []);
   }
 
   const exams = db.exams

@@ -1,24 +1,32 @@
 import React, { useState, useRef } from 'react';
-import { Search, AlertCircle } from 'lucide-react';
+import { Search, AlertCircle, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
+import { BacklogBlock } from '../types';
 
 interface HeroSearchProps {
   onSearch: (seatNo: string) => void;
   isLoading: boolean;
   error: string | null;
+  notFoundInfo: {
+    seatNo: number;
+    backlogBlocks: BacklogBlock[];
+  } | null;
 }
 
 export const HeroSearch: React.FC<HeroSearchProps> = ({
   onSearch,
   isLoading,
   error,
+  notFoundInfo,
 }) => {
   const [seatNo, setSeatNo] = useState('');
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [showBacklog, setShowBacklog] = useState(false);
   const logoRef = useRef<HTMLDivElement>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (seatNo.trim()) {
+      setShowBacklog(false);
       onSearch(seatNo.trim());
     }
   };
@@ -38,9 +46,17 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
 
   const resetTilt = () => setTilt({ x: 0, y: 0 });
 
+  const groupedBacklog = (notFoundInfo?.backlogBlocks ?? []).reduce<
+    Record<string, BacklogBlock[]>
+  >((acc, block) => {
+    if (!acc[block.year]) acc[block.year] = [];
+    acc[block.year].push(block);
+    return acc;
+  }, {});
+
   return (
     <div className="w-full max-w-md mx-auto flex flex-col items-center gap-6 sm:gap-7">
-      {/* Large 3D Metallic Athar Medallion — cropped flush with zero outer white gap */}
+      {/* Large Athar Logo — Clean, borderless, crisp */}
       <div
         ref={logoRef}
         onPointerMove={handlePointerMove}
@@ -133,6 +149,77 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
             <div className="p-3.5 bg-[#FDF2F2] border border-[#F0C4C4] rounded-2xl text-[#8A1C1C] text-xs sm:text-sm flex items-start gap-2 leading-relaxed">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
+            </div>
+          )}
+
+          {notFoundInfo && (
+            <div className="p-4 bg-[#FFFBF2] border border-[#E6CFA0] rounded-2xl space-y-3 text-right">
+              <div className="flex items-start gap-2.5">
+                <AlertCircle className="w-5 h-5 text-[#A57D24] shrink-0 mt-0.5" />
+                <div className="space-y-1.5">
+                  <p className="text-[14px] font-extrabold text-[#082D1E]">
+                    رقم الجلوس{' '}
+                    <span className="font-mono-num text-[#96701E]">
+                      ({notFoundInfo.seatNo})
+                    </span>{' '}
+                    غير موجود ضمن الأرقام المسجلة
+                  </p>
+                  <p className="text-[13.5px] text-[#3F5349] leading-relaxed">
+                    قد يكون الرقم تابعاً لطلاب{' '}
+                    <span className="font-extrabold text-[#0B6841]">
+                      الإعادة أو التخلفات
+                    </span>{' '}
+                    (لأن أرقام جلوسهم غير مدرجة بشكل فردي في الجداول الرسمية)، أو يُرجى
+                    التأكد من كتابة الرقم بشكل صحيح والمحاولة مرة أخرى.
+                  </p>
+                </div>
+              </div>
+
+              {notFoundInfo.backlogBlocks.length > 0 && (
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowBacklog((v) => !v)}
+                    className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-[#E2D4B0] text-[13px] font-bold text-[#0B6841] hover:bg-[#F5F9F5] transition cursor-pointer"
+                  >
+                    <span>عرض لجان الباقين للإعادة والتخلفات</span>
+                    {showBacklog ? (
+                      <ChevronUp className="w-4 h-4 text-[#96701E]" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-[#96701E]" />
+                    )}
+                  </button>
+
+                  {showBacklog && (
+                    <div className="mt-3 space-y-3 max-h-72 overflow-y-auto pl-1">
+                      {Object.entries(groupedBacklog).map(([yearLabel, blocks]) => (
+                        <div key={yearLabel} className="space-y-1.5">
+                          <p className="text-[12px] font-extrabold text-[#96701E]">
+                            {yearLabel}
+                          </p>
+                          <ul className="space-y-1.5">
+                            {blocks.map((b, i) => (
+                              <li
+                                key={`${yearLabel}-${i}`}
+                                className="p-2.5 rounded-xl bg-white border border-[#E5EAE5] text-[12px] leading-relaxed space-y-0.5"
+                              >
+                                <p className="font-bold text-[#082D1E]">{b.label}</p>
+                                <p className="text-[#465E52] flex items-start gap-1.5">
+                                  <MapPin className="w-3.5 h-3.5 text-[#C89F3F] shrink-0 mt-0.5" />
+                                  <span>
+                                    {b.committeeRange} — {b.locationSummary}
+                                  </span>
+                                </p>
+                                <p className="text-[#6B7E74] text-[11px]">{b.periodLabel}</p>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </form>

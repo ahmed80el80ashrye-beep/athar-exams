@@ -1,17 +1,22 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { HeroSearch } from './components/HeroSearch';
 import { StudentResult } from './components/StudentResult';
-import { LookupResult } from './types';
-import { lookupSeat } from './utils/lookup';
+import { BacklogBlock, LookupResult } from './types';
+import { lookupSeat, SeatNotFoundError } from './utils/lookup';
 
 export default function App() {
   const [lookupResult, setLookupResult] = useState<LookupResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notFoundInfo, setNotFoundInfo] = useState<{
+    seatNo: number;
+    backlogBlocks: BacklogBlock[];
+  } | null>(null);
 
   const handleSearch = useCallback(async (seatNo: string) => {
     setIsLoading(true);
     setError(null);
+    setNotFoundInfo(null);
     setLookupResult(null);
 
     try {
@@ -19,7 +24,14 @@ export default function App() {
       setLookupResult(data);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'لم يتم العثور على بيانات لرقم الجلوس.');
+      if (err instanceof SeatNotFoundError) {
+        setNotFoundInfo({
+          seatNo: err.seatNo,
+          backlogBlocks: err.backlogBlocks,
+        });
+      } else {
+        setError(err instanceof Error ? err.message : 'لم يتم العثور على بيانات لرقم الجلوس.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -66,6 +78,7 @@ export default function App() {
             onSearch={handleSearch}
             isLoading={isLoading}
             error={error}
+            notFoundInfo={notFoundInfo}
           />
         ) : (
           <StudentResult
@@ -73,6 +86,7 @@ export default function App() {
             onResetSearch={() => {
               setLookupResult(null);
               setError(null);
+              setNotFoundInfo(null);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />
