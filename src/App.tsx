@@ -90,7 +90,7 @@ export default function App() {
         </div>
 
         <p className="text-sm sm:text-base print:text-[13px] font-extrabold tracking-wide text-[#082D1E]">
-          Eng. <span className="text-[#9E761F]">أحمد العشري</span>
+          م. <span className="text-[#9E761F]">أحمد السيد العشري</span>
         </p>
         <p className="text-xs print:text-[11px] font-medium text-[#4E6559] mt-0.5">
           مؤسس منصة أثر التعليمية

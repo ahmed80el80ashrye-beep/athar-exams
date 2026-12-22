@@ -289,7 +289,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
           </p>
 
           <p className="text-[13px] font-bold text-[#8E6A1E] mt-1.5 tracking-wide">
-            أخوكم أحمد العشري
+            أخوكم أحمد السيد العشري
           </p>
         </aside>
       </div>
