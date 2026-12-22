@@ -244,7 +244,10 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                     <p className="flex items-center gap-3 print:gap-2 text-[17px] sm:text-[18px] print:text-[13px] font-bold text-[#042013] tabular-nums">
                       <Calendar className="w-5 h-5 print:w-3.5 print:h-3.5 text-[#C9A452] shrink-0 stroke-[2.2]" />
                       <span>
-                        {exam.day}، {exam.date}
+                        {exam.day}،{' '}
+                        <span dir="ltr" className="inline-block">
+                          {exam.date}
+                        </span>
                       </span>
                     </p>
 
@@ -256,7 +259,9 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                     <p className="flex items-start gap-3 print:gap-2 text-[15px] sm:text-[16px] print:text-[12px] font-semibold text-[#2E4037] leading-snug">
                       <MapPin className="w-5 h-5 print:w-3.5 print:h-3.5 text-[#C9A452] shrink-0 mt-0.5 stroke-[2.2]" />
                       <span>
-                        {result.location} — {result.committeeLabel}
+                        {result.location.includes('لجنة')
+                          ? result.location
+                          : `${result.location} — ${result.committeeLabel}`}
                       </span>
                     </p>
                   </div>
