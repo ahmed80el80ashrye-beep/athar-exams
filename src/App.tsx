@@ -80,46 +80,19 @@ export default function App() {
       </main>
 
       {/* Signature Attribution */}
-      <footer className="relative z-10 pb-8 pt-6 px-4 text-center print:pt-4 print:pb-2">
+      <footer className="relative z-10 pb-8 pt-6 px-4 text-center print:pt-3 print:pb-0">
         <div className="max-w-xs mx-auto flex items-center gap-3 mb-2.5">
-          <div
-            className={`h-px flex-1 ${
-              isResultView
-                ? 'bg-gradient-to-l from-[#C9A452]/65 to-transparent'
-                : 'bg-gradient-to-l from-[#E6C675]/60 to-transparent'
-            }`}
-          />
-          <span
-            className={`text-[11px] font-semibold tracking-wide ${
-              isResultView ? 'text-[#8A6D25]' : 'text-[#E6C675]/90'
-            }`}
-          >
+          <div className="h-px flex-1 bg-gradient-to-l from-[#C89F3F]/65 to-transparent" />
+          <span className="text-[11px] font-bold text-[#96701E] tracking-wide">
             تنفيذ وتطوير
           </span>
-          <div
-            className={`h-px flex-1 ${
-              isResultView
-                ? 'bg-gradient-to-r from-[#C9A452]/65 to-transparent'
-                : 'bg-gradient-to-r from-[#E6C675]/60 to-transparent'
-            }`}
-          />
+          <div className="h-px flex-1 bg-gradient-to-r from-[#C89F3F]/65 to-transparent" />
         </div>
 
-        <p
-          className={`text-sm sm:text-base font-extrabold tracking-wide ${
-            isResultView ? 'text-[#072316]' : 'text-white'
-          }`}
-        >
-          Eng.{' '}
-          <span className={isResultView ? 'text-[#967527]' : 'text-[#E6C675]'}>
-            أحمد العشري
-          </span>
+        <p className="text-sm sm:text-base font-extrabold tracking-wide text-[#082D1E]">
+          Eng. <span className="text-[#9E761F]">أحمد العشري</span>
         </p>
-        <p
-          className={`text-xs mt-0.5 ${
-            isResultView ? 'text-[#586960]' : 'text-[#C8D8CE]/90'
-          }`}
-        >
+        <p className="text-xs font-medium text-[#4E6559] mt-0.5">
           مؤسس منصة أثر التعليمية
         </p>
       </footer>
