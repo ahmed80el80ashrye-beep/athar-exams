@@ -134,21 +134,13 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               </div>
             )}
 
-            <div className="text-center sm:flex sm:items-baseline sm:justify-between sm:text-right print:flex print:items-baseline print:justify-between print:text-right gap-4">
-              <div>
-                <p className="text-sm print:text-[13px] font-bold text-[#516359] mb-1 print:mb-0">
-                  رقم الجلوس
-                </p>
-                <p className="font-mono-num text-[46px] sm:text-[52px] print:text-[30px] leading-none font-extrabold text-[#033B22] tracking-tight">
-                  {result.seatNo}
-                </p>
-              </div>
-
-              <div className="hidden sm:flex print:flex items-center gap-2 text-sm print:text-[13px] font-bold text-[#033B22]">
-                <span>{result.committeeLabel}</span>
-                <span className="text-[#C9A452]">·</span>
-                <span className="tabular-nums">قسم {sectionText}</span>
-              </div>
+            <div className="text-center">
+              <p className="text-sm print:text-[13px] font-bold text-[#516359] mb-1 print:mb-0">
+                رقم الجلوس
+              </p>
+              <p className="font-mono-num text-[46px] sm:text-[52px] print:text-[32px] leading-none font-extrabold text-[#033B22] tracking-tight">
+                {result.seatNo}
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3.5 no-print">
