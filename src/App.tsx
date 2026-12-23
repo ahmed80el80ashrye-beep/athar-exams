@@ -96,7 +96,7 @@ export default function App() {
       </main>
 
       {/* Signature Attribution */}
-      <footer className="relative z-10 pb-8 pt-6 px-4 text-center print:pt-4 print:pb-0 print:break-inside-avoid">
+      <footer className="relative z-10 pb-8 pt-6 px-4 text-center no-print">
         <div className="max-w-xs mx-auto flex items-center gap-3 mb-2.5 print:mb-1.5">
           <div className="h-px flex-1 bg-gradient-to-l from-[#C89F3F]/65 to-transparent" />
           <span className="text-[11px] font-bold text-[#96701E] tracking-wide">

@@ -393,7 +393,7 @@
 
 @page {
   size: A4 portrait;
-  margin: 9mm 10mm;
+  margin: 0;
 }
 
 @media print {
@@ -409,8 +409,34 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  body {
+    padding: 8mm 10mm !important;
+    box-sizing: border-box !important;
+  }
+  footer,
+  [role="contentinfo"],
+  .athar-3d-stage,
+  [class*="blob"],
   .no-print {
     display: none !important;
+  }
+  .print-header {
+    display: flex !important;
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 50;
+    background: #ffffff !important;
+  }
+  .exams-grid {
+    gap: 6px !important;
+  }
+  .exam-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .exam-card-body {
+    padding: 8px !important;
   }
   .card-3d-surface,
   .card-3d-exam {

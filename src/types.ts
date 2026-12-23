@@ -57,6 +57,8 @@ export interface ReviewNote {
 export interface LookupResult {
   seatNo: number;
   studentName?: string;
+  isGroupBacklog?: boolean;
+  sectionRangeLabel?: string;
   year: string;
   yearKey: YearKey;
   department: string;

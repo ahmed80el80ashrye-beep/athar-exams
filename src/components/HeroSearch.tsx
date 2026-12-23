@@ -159,42 +159,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 <AlertCircle className="w-5 h-5 text-[#A57D24] shrink-0 mt-0.5" />
                 <div className="space-y-1.5">
                   <p className="text-[14px] font-extrabold text-[#082D1E]">
-                    {notFoundInfo.studentName ? (
-                      <>
-                        {notFoundInfo.studentName}{' '}
-                        <span className="font-mono-num text-[#96701E]">
-                          ({notFoundInfo.seatNo})
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        رقم الجلوس{' '}
-                        <span className="font-mono-num text-[#96701E]">
-                          ({notFoundInfo.seatNo})
-                        </span>{' '}
-                        غير موجود ضمن الأرقام المسجلة
-                      </>
-                    )}
+                    رقم الجلوس{' '}
+                    <span className="font-mono-num text-[#96701E]">
+                      ({notFoundInfo.seatNo})
+                    </span>{' '}
+                    مش ضمن أرقام المعهد المنشورة
                   </p>
                   <p className="text-[13.5px] text-[#3F5349] leading-relaxed">
-                    {notFoundInfo.studentName ? (
-                      <>
-                        الاسم مسجل في قوائم المعهد، لكن رقم جلوسك تابع للجان{' '}
-                        <span className="font-extrabold text-[#0B6841]">
-                          الإعادة أو التخلفات أو من الخارج
-                        </span>{' '}
-                        وليس له توزيع فردي في جداول المستجدين — راجع لجان الباقين بالأسفل.
-                      </>
-                    ) : (
-                      <>
-                        قد يكون الرقم تابعاً لطلاب{' '}
-                        <span className="font-extrabold text-[#0B6841]">
-                          الإعادة أو التخلفات
-                        </span>{' '}
-                        (لأن أرقام جلوسهم غير مدرجة بشكل فردي في الجداول الرسمية)، أو يُرجى
-                        التأكد من كتابة الرقم بشكل صحيح والمحاولة مرة أخرى.
-                      </>
-                    )}
+                    الرقم ده مش ضمن أرقام المعهد المنشورة. راجع رقم الجلوس أو اسأل شؤون الطلاب.
                   </p>
                 </div>
               </div>

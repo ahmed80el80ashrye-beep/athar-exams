@@ -18,7 +18,7 @@ export class SeatNotFoundError extends Error {
   studentName?: string;
 
   constructor(seatNo: number, backlogBlocks: BacklogBlock[], studentName?: string) {
-    super(`رقم الجلوس (${seatNo}) غير مدرج في الجداول الرقمية المسجلة حالياً.`);
+    super(`رقم الجلوس (${seatNo}) مش ضمن أرقام المعهد المنشورة.`);
     this.name = 'SeatNotFoundError';
     this.seatNo = seatNo;
     this.backlogBlocks = backlogBlocks;
@@ -27,6 +27,36 @@ export class SeatNotFoundError extends Error {
 }
 
 type YearShard = 'y1' | 'y2' | 'y3' | 'y4';
+
+interface DeptBand {
+  yearKey: 'year1' | 'year2' | 'year3' | 'year4';
+  year: string;
+  deptKey: 'general' | 'mis' | 'marketing' | 'edu' | 'mgmt' | 'econ';
+  department: string;
+  minSeat: number;
+  maxSeat: number;
+}
+
+const DEPT_BANDS: DeptBand[] = [
+  { yearKey: 'year4', year: 'الفرقة الرابعة', deptKey: 'mis', department: 'شعبة نظم معلومات', minSeat: 1, maxSeat: 2050 },
+  { yearKey: 'year4', year: 'الفرقة الرابعة', deptKey: 'marketing', department: 'شعبة تسويق دولي', minSeat: 3001, maxSeat: 4652 },
+  { yearKey: 'year4', year: 'الفرقة الرابعة', deptKey: 'edu', department: 'شعبة تربوي', minSeat: 5001, maxSeat: 7045 },
+  { yearKey: 'year4', year: 'الفرقة الرابعة', deptKey: 'mgmt', department: 'شعبة إدارة مشروعات', minSeat: 8001, maxSeat: 10348 },
+  { yearKey: 'year4', year: 'الفرقة الرابعة', deptKey: 'econ', department: 'شعبة اقتصاد زراعي', minSeat: 11001, maxSeat: 13422 },
+  { yearKey: 'year3', year: 'الفرقة الثالثة', deptKey: 'mis', department: 'شعبة نظم معلومات', minSeat: 14001, maxSeat: 14707 },
+  { yearKey: 'year3', year: 'الفرقة الثالثة', deptKey: 'marketing', department: 'شعبة تسويق دولي', minSeat: 15001, maxSeat: 15609 },
+  { yearKey: 'year3', year: 'الفرقة الثالثة', deptKey: 'edu', department: 'شعبة تربوي', minSeat: 16001, maxSeat: 17813 },
+  { yearKey: 'year3', year: 'الفرقة الثالثة', deptKey: 'mgmt', department: 'شعبة إدارة مشروعات', minSeat: 18001, maxSeat: 20113 },
+  { yearKey: 'year3', year: 'الفرقة الثالثة', deptKey: 'econ', department: 'شعبة اقتصاد زراعي', minSeat: 21001, maxSeat: 23334 },
+  { yearKey: 'year2', year: 'الفرقة الثانية', deptKey: 'mis', department: 'شعبة نظم معلومات', minSeat: 24001, maxSeat: 24442 },
+  { yearKey: 'year2', year: 'الفرقة الثانية', deptKey: 'marketing', department: 'شعبة تسويق دولي', minSeat: 25001, maxSeat: 25338 },
+  { yearKey: 'year2', year: 'الفرقة الثانية', deptKey: 'edu', department: 'شعبة تربوي', minSeat: 26001, maxSeat: 27848 },
+  { yearKey: 'year2', year: 'الفرقة الثانية', deptKey: 'general', department: 'شعبة عامة', minSeat: 28001, maxSeat: 31867 },
+  { yearKey: 'year1', year: 'الفرقة الأولى', deptKey: 'mis', department: 'شعبة نظم معلومات', minSeat: 32001, maxSeat: 32461 },
+  { yearKey: 'year1', year: 'الفرقة الأولى', deptKey: 'marketing', department: 'شعبة تسويق دولي', minSeat: 33001, maxSeat: 33463 },
+  { yearKey: 'year1', year: 'الفرقة الأولى', deptKey: 'edu', department: 'شعبة تربوي', minSeat: 34001, maxSeat: 36780 },
+  { yearKey: 'year1', year: 'الفرقة الأولى', deptKey: 'general', department: 'شعبة عامة', minSeat: 37001, maxSeat: 41651 },
+];
 
 let cachedDataset: ScheduleDataset | null = null;
 let loadingPromise: Promise<ScheduleDataset> | null = null;
@@ -116,36 +146,75 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
   const db = await loadDataset();
   const match = db.allocations.find(a => seatNum >= a.fromSeat && seatNum <= a.toSeat);
 
-  if (!match) {
-    const knownName = await loadStudentName(seatNum, shardForSeat(seatNum));
-    throw new SeatNotFoundError(seatNum, db.backlogBlocks ?? [], knownName);
+  if (match) {
+    const studentName = await loadStudentName(seatNum, shardForYearKey(match.yearKey));
+    const exams = db.exams
+      .filter(e => e.yearKey === match.yearKey && e.deptKeys.includes(match.deptKey))
+      .sort((a, b) => {
+        if (a.isoDate !== b.isoDate) return a.isoDate.localeCompare(b.isoDate);
+        return parseTimeSort(a.timeFrom) - parseTimeSort(b.timeFrom);
+      });
+
+    return {
+      seatNo: seatNum,
+      studentName,
+      year: match.year,
+      yearKey: match.yearKey,
+      department: match.department,
+      deptKey: match.deptKey,
+      enrollmentStatus: match.enrollmentStatus,
+      committeeNo: match.committeeNo,
+      committeeLabel: match.committeeLabel,
+      sectionNo: match.sectionNo,
+      location: match.location,
+      periodLabel: match.periodLabel,
+      allocationNote: match.note,
+      academicYear: db.meta.academicYear,
+      semester: db.meta.semester,
+      exams,
+    };
   }
 
-  const studentName = await loadStudentName(seatNum, shardForYearKey(match.yearKey));
+  const band = DEPT_BANDS.find(b => seatNum >= b.minSeat && seatNum <= b.maxSeat);
+  if (band) {
+    const studentName = await loadStudentName(seatNum, shardForYearKey(band.yearKey));
+    const backlogBlock = (db.backlogBlocks ?? []).find(
+      b => b.yearKey === band.yearKey && b.departments.some(d => d.trim() === band.department.trim())
+    );
 
-  const exams = db.exams
-    .filter(e => e.yearKey === match.yearKey && e.deptKeys.includes(match.deptKey))
-    .sort((a, b) => {
-      if (a.isoDate !== b.isoDate) return a.isoDate.localeCompare(b.isoDate);
-      return parseTimeSort(a.timeFrom) - parseTimeSort(b.timeFrom);
-    });
+    if (backlogBlock) {
+      const committeeDigits = backlogBlock.committeeRange.match(/\d+/);
+      const committeeNo = committeeDigits ? Number(committeeDigits[0]) : 8;
+      const exams = db.exams
+        .filter(e => e.yearKey === band.yearKey && e.deptKeys.includes(band.deptKey))
+        .sort((a, b) => {
+          if (a.isoDate !== b.isoDate) return a.isoDate.localeCompare(b.isoDate);
+          return parseTimeSort(a.timeFrom) - parseTimeSort(b.timeFrom);
+        });
 
-  return {
-    seatNo: seatNum,
-    studentName,
-    year: match.year,
-    yearKey: match.yearKey,
-    department: match.department,
-    deptKey: match.deptKey,
-    enrollmentStatus: match.enrollmentStatus,
-    committeeNo: match.committeeNo,
-    committeeLabel: match.committeeLabel,
-    sectionNo: match.sectionNo,
-    location: match.location,
-    periodLabel: match.periodLabel,
-    allocationNote: match.note,
-    academicYear: db.meta.academicYear,
-    semester: db.meta.semester,
-    exams,
-  };
+      return {
+        seatNo: seatNum,
+        studentName,
+        isGroupBacklog: true,
+        sectionRangeLabel: `${backlogBlock.sectionFrom} – ${backlogBlock.sectionTo}`,
+        year: band.year,
+        yearKey: band.yearKey,
+        department: band.department,
+        deptKey: band.deptKey,
+        enrollmentStatus: 'باقي للإعادة / تخلفات / من الخارج',
+        committeeNo,
+        committeeLabel: backlogBlock.committeeRange,
+        sectionNo: backlogBlock.sectionFrom,
+        location: backlogBlock.locationSummary,
+        periodLabel: backlogBlock.periodLabel,
+        allocationNote: backlogBlock.label,
+        academicYear: db.meta.academicYear,
+        semester: db.meta.semester,
+        exams,
+      };
+    }
+  }
+
+  const knownName = await loadStudentName(seatNum, shardForSeat(seatNum));
+  throw new SeatNotFoundError(seatNum, db.backlogBlocks ?? [], knownName);
 }
