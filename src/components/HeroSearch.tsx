@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Search, AlertCircle, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
 import { BacklogBlock } from '../types';
+import { formatLocationLabel } from '../utils/formatLocation';
 
 interface HeroSearchProps {
   onSearch: (seatNo: string) => void;
@@ -203,7 +204,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                                 <p className="text-[#465E52] flex items-start gap-1.5">
                                   <MapPin className="w-3.5 h-3.5 text-[#C89F3F] shrink-0 mt-0.5" />
                                   <span>
-                                    {b.committeeRange} — {b.locationSummary}
+                                    {b.committeeRange} — {formatLocationLabel(b.locationSummary)}
                                   </span>
                                 </p>
                                 <p className="text-[#6B7E74] text-[11px]">{b.periodLabel}</p>

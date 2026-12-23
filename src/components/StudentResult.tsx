@@ -9,6 +9,7 @@ import {
   Calendar,
   Clock,
 } from 'lucide-react';
+import { formatLocationLabel } from '../utils/formatLocation';
 
 interface StudentResultProps {
   result: LookupResult;
@@ -28,13 +29,15 @@ export const StudentResult: React.FC<StudentResultProps> = ({
 }) => {
   const [copied, setCopied] = useState(false);
 
+  const locationLabel = formatLocationLabel(result.location);
+
   const handleShare = async () => {
     const shareUrl = `${window.location.origin}/?seat=${encodeURIComponent(String(result.seatNo))}`;
     if (navigator.share) {
       try {
         await navigator.share({
           title: `جدول رقم جلوس ${result.seatNo}`,
-          text: `${result.studentName ? `${result.studentName} · ` : ''}${result.year} · ${result.department} · ${result.committeeLabel} (${result.location})`,
+          text: `${result.studentName ? `${result.studentName} · ` : ''}${result.year} · ${result.department} · ${result.committeeLabel} (${locationLabel})`,
           url: shareUrl,
         });
         return;
@@ -114,7 +117,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               مش مدرج في خريطة اللجان المنشورة بشكل فردي.
             </p>
             <p className="text-[13px] sm:text-[14px] print:text-[13px] text-[#3F5349] leading-relaxed">
-              ده مش معناه إن الرقم غلط. الطلبة اللي مش مدرجين بأرقام فردية في الخريطة — الباقون للإعادة والتخلفات، وطلبة من الخارج أول فرصة — بيتجمعوا لهذه الفرقة والشعبة في اللجنة الموضحة بالأسفل ({result.location} · {result.periodLabel}). راجع موادك ومواعيدها من الجدول، ولو حسّيت إن الرقم اتكتب غلط جرّب تاني.
+              ده مش معناه إن الرقم غلط. الطلبة اللي مش مدرجين بأرقام فردية في الخريطة — الباقون للإعادة والتخلفات، وطلبة من الخارج أول فرصة — بيتجمعوا لهذه الفرقة والشعبة في اللجنة الموضحة بالأسفل ({locationLabel} · {result.periodLabel}). راجع موادك ومواعيدها من الجدول، ولو حسّيت إن الرقم اتكتب غلط جرّب تاني.
             </p>
           </aside>
         )}
@@ -202,7 +205,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                 مكان اللجنة
               </dt>
               <dd className="font-extrabold text-[16px] sm:text-[18px] print:text-[13.5px] text-[#042013] leading-[1.45]">
-                {result.location}
+                {locationLabel}
               </dd>
             </div>
 
@@ -282,9 +285,9 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                     <p className="flex items-start gap-2.5 print:gap-1.5 text-[15px] sm:text-[16px] print:text-[13px] font-semibold text-[#2E4037] leading-[1.45]">
                       <MapPin className="w-5 h-5 print:w-3.5 print:h-3.5 text-[#C9A452] shrink-0 mt-0.5 stroke-[2.2]" />
                       <span>
-                        {result.location.includes('لجنة')
-                          ? result.location
-                          : `${result.location} — ${result.committeeLabel}`}
+                        {locationLabel.includes('لجنة')
+                          ? locationLabel
+                          : `${locationLabel} · ${result.committeeLabel}`}
                       </span>
                     </p>
                   </div>
