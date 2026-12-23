@@ -127,13 +127,15 @@ export const StudentResult: React.FC<StudentResultProps> = ({
         <section className="print-summary-card card-3d-surface rounded-[28px] overflow-hidden print-break-inside-avoid">
           {/* Mint-Tinted Seat Number & Verified Student Name */}
           <div className="print-summary-banner bg-gradient-to-b from-[#EFF4EF] to-[#E7EFE7] px-5 py-5 sm:px-8 sm:py-6 border-b-2 border-[#C9A452]/45 flex flex-col gap-4">
-            <div className="text-center">
-              <p className="print-seat-label text-sm font-bold text-[#516359] mb-1">
-                رقم الجلوس
-              </p>
-              <p className="print-seat-value font-mono-num text-[46px] sm:text-[52px] leading-none font-extrabold text-[#033B22] tracking-tight">
-                {result.seatNo}
-              </p>
+            <div className="text-center print-identity-row">
+              <div className="print-seat-group">
+                <p className="print-seat-label text-sm font-bold text-[#516359] mb-1">
+                  رقم الجلوس
+                </p>
+                <p className="print-seat-value font-mono-num text-[46px] sm:text-[52px] leading-none font-extrabold text-[#033B22] tracking-tight">
+                  {result.seatNo}
+                </p>
+              </div>
 
               {result.studentName ? (
                 <div className="print-student-name-wrap mt-3.5 pt-3 border-t border-[#C9A452]/35">
@@ -146,9 +148,11 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                 result.studentNameStatus === 'seat_unresolved' ||
                 result.studentNameStatus === 'unreadable_seat' ||
                 result.studentNameStatus === 'not_in_site' ? (
-                <p className="print-student-review-text mt-2.5 text-[13px] sm:text-[13.5px] font-semibold text-[#7A6329] leading-relaxed">
-                  الاسم قيد المراجعة، راجع شؤون الطلاب
-                </p>
+                <div className="print-student-name-wrap">
+                  <p className="print-student-review-text mt-2.5 text-[13px] sm:text-[13.5px] font-semibold text-[#7A6329] leading-relaxed">
+                    الاسم قيد المراجعة، راجع شؤون الطلاب
+                  </p>
+                </div>
               ) : null}
             </div>
 

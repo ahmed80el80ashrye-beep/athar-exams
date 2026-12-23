@@ -441,18 +441,20 @@
     gap: 5px !important;
   }
 
-  /* Compact unified top header */
+  /* Compact unified top header with subtle print-safe depth */
   .print-site-header {
-    background: #ffffff !important;
-    border-bottom: 1.5px solid #c89f3f !important;
-    box-shadow: none !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f4faf5 100%) !important;
+    border: 1px solid #d5e2d9 !important;
+    border-bottom: 2px solid #c89f3f !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 6px rgba(8, 45, 30, 0.08) !important;
     break-after: avoid !important;
     page-break-after: avoid !important;
   }
 
   .print-header-inner {
     max-width: 100% !important;
-    padding: 0 0 4px !important;
+    padding: 5px 12px 6px !important;
   }
 
   .print-brand-row {
@@ -460,37 +462,43 @@
     justify-content: space-between !important;
     align-items: center !important;
     text-align: right !important;
-    gap: 10px !important;
+    gap: 12px !important;
   }
 
   .print-logo-wrap {
     order: 2 !important;
     filter: none !important;
-    box-shadow: none !important;
+    box-shadow: 0 2px 5px rgba(8, 45, 30, 0.14) !important;
+    border-radius: 9999px !important;
   }
 
   .print-logo-circle {
-    width: 40px !important;
-    height: 40px !important;
-    border: 1px solid #d5e2d8 !important;
+    width: 56px !important;
+    height: 56px !important;
+    border: 1.5px solid #c89f3f !important;
   }
 
   .print-brand-text {
     order: 1 !important;
     margin: 0 !important;
+    text-align: right !important;
   }
 
   .print-institute-title {
-    font-size: 15pt !important;
-    line-height: 1.2 !important;
-    color: #0b6841 !important;
+    font-size: 17pt !important;
+    line-height: 1.18 !important;
+    font-weight: 800 !important;
+    color: #064d2f !important;
     margin: 0 !important;
   }
 
   .print-semester-text {
-    font-size: 9pt !important;
+    font-size: 10.5pt !important;
     line-height: 1.25 !important;
-    margin: 1px 0 0 !important;
+    font-weight: 700 !important;
+    color: #2f4a3d !important;
+    margin: 2px 0 0 !important;
+    text-align: right !important;
   }
 
   .print-content-container {
@@ -508,10 +516,11 @@
   }
 
   .print-backlog-aside {
-    padding: 3px 8px !important;
-    border-radius: 7px !important;
-    background: #fffbf2 !important;
-    border: 1px solid #e6cfa0 !important;
+    padding: 3.5px 9px !important;
+    border-radius: 8px !important;
+    background: linear-gradient(180deg, #fffcf5 0%, #fff7e6 100%) !important;
+    border: 1px solid #d4b46a !important;
+    box-shadow: 0 1px 4px rgba(8, 45, 30, 0.07) !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -522,89 +531,118 @@
     margin: 0 !important;
   }
 
-  /* Compact summary block (Seat + Name + 6 Tiles) */
+  /* Summary Block: Student Name (Right) & Seat No (Left) + Larger 6 Tiles */
   .print-summary-card {
     border-radius: 12px !important;
-    border: 1.2px solid #bdd0c2 !important;
-    box-shadow: none !important;
+    border: 1.25px solid #9db6a5 !important;
+    box-shadow: 0 2px 6px rgba(8, 45, 30, 0.1) !important;
     background: #ffffff !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   .print-summary-banner {
-    background: #eff6f0 !important;
-    padding: 4px 10px !important;
+    background: linear-gradient(180deg, #f5faf6 0%, #e7f2ea 100%) !important;
+    padding: 6px 14px !important;
     border-bottom: 1.5px solid #c9a452 !important;
     gap: 0 !important;
   }
 
+  .print-identity-row {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-align: right !important;
+    gap: 14px !important;
+  }
+
+  .print-seat-group {
+    margin-right: auto !important;
+    text-align: left !important;
+    flex-shrink: 0 !important;
+  }
+
   .print-seat-label {
-    font-size: 8pt !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    color: #4b6156 !important;
     margin: 0 0 1px !important;
     line-height: 1.15 !important;
+    text-align: left !important;
   }
 
   .print-seat-value {
-    font-size: 24pt !important;
-    line-height: 1.02 !important;
-    color: #033b22 !important;
+    font-size: 26pt !important;
+    line-height: 1 !important;
+    color: #043a21 !important;
   }
 
   .print-student-name-wrap {
-    margin-top: 3px !important;
-    padding-top: 3px !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+    text-align: right !important;
+    flex: 1 !important;
   }
 
   .print-student-name-text {
-    font-size: 11.5pt !important;
-    line-height: 1.3 !important;
+    font-size: 13.5pt !important;
+    font-weight: 800 !important;
+    line-height: 1.28 !important;
     color: #042013 !important;
   }
 
   .print-student-review-text {
-    margin-top: 3px !important;
-    font-size: 9pt !important;
+    margin-top: 0 !important;
+    font-size: 9.5pt !important;
+    font-weight: 700 !important;
     line-height: 1.3 !important;
   }
 
   .print-meta-dl {
-    padding: 5px 7px !important;
+    padding: 6px 8px !important;
     grid-template-columns: repeat(3, 1fr) !important;
-    gap: 4px !important;
+    gap: 5px !important;
     background: #ffffff !important;
   }
 
   .print-meta-tile {
-    padding: 3.5px 7px !important;
-    border-radius: 7px !important;
-    box-shadow: none !important;
+    padding: 4px 8px !important;
+    border-radius: 8px !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f6f2 100%) !important;
+    border: 1px solid #b9cbbd !important;
+    box-shadow: 0 1px 3px rgba(8, 45, 30, 0.06) !important;
   }
 
   .print-meta-dt {
-    font-size: 8pt !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    color: #5b6d64 !important;
     line-height: 1.15 !important;
-    margin: 0 0 1px !important;
+    margin: 0 0 1.5px !important;
   }
 
   .print-meta-dd {
-    font-size: 10pt !important;
+    font-size: 11pt !important;
+    font-weight: 800 !important;
+    color: #042013 !important;
     line-height: 1.22 !important;
   }
 
   .print-tile-highlight {
-    background: #e9f4ec !important;
-    color: #085032 !important;
-    border: 1.2px solid #0b6841 !important;
-    box-shadow: none !important;
+    background: linear-gradient(180deg, #eef8f1 0%, #dcece1 100%) !important;
+    color: #064d2f !important;
+    border: 1.35px solid #0b6841 !important;
+    box-shadow: 0 1px 4px rgba(11, 104, 65, 0.12) !important;
   }
 
   .print-tile-highlight .print-meta-dt {
-    color: #3d5c4c !important;
+    color: #365747 !important;
   }
 
   .print-tile-highlight .print-meta-dd {
-    color: #063d25 !important;
+    color: #04361f !important;
   }
 
   /* Full-Height 2-Column Exams Card Grid */
@@ -626,13 +664,14 @@
   }
 
   .print-section-title {
-    font-size: 12pt !important;
+    font-size: 12.5pt !important;
     line-height: 1.15 !important;
   }
 
   .print-section-count {
-    font-size: 8.5pt !important;
+    font-size: 8.8pt !important;
     padding: 1.5px 9px !important;
+    border: 1px solid #aec5b4 !important;
   }
 
   .exams-grid {
@@ -658,15 +697,15 @@
     height: 100% !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
-    box-shadow: none !important;
-    border: 1px solid #bdd0c2 !important;
+    box-shadow: 0 2px 5px rgba(8, 45, 30, 0.09) !important;
+    border: 1.15px solid #a2baaa !important;
     border-radius: 12px !important;
     transform: none !important;
-    background: #ffffff !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%) !important;
   }
 
   .print-accent-bar {
-    height: 3px !important;
+    height: 3.5px !important;
     background: linear-gradient(to left, #0b6841, #d8b252, #148f5c) !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -690,7 +729,7 @@
 
   .print-course-title {
     font-size: 11.5pt !important;
-    line-height: 1.28 !important;
+    line-height: 1.26 !important;
   }
 
   .badge-3d-emerald {
@@ -707,6 +746,7 @@
   .print-card-details {
     flex: none !important;
     padding-top: 6px !important;
+    border-top-color: #d3e0d6 !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
@@ -719,7 +759,7 @@
 
   .print-card-detail-row {
     font-size: 9.5pt !important;
-    line-height: 1.3 !important;
+    line-height: 1.28 !important;
     gap: 6px !important;
   }
 
@@ -733,13 +773,14 @@
     font-size: 7.5pt !important;
     padding: 3px 7px !important;
     border-radius: 6px !important;
+    border-color: #d4b46a !important;
     line-height: 1.22 !important;
   }
 
-  /* Centered Attribution Print Footer pinned to bottom */
+  /* Centered Attribution Print Footer pinned to bottom — larger & matching screen */
   .print-page-footer {
     display: block !important;
-    margin-top: 6px !important;
+    margin-top: 7px !important;
     padding-top: 3px !important;
     text-align: center !important;
     break-inside: avoid !important;
@@ -747,35 +788,35 @@
   }
 
   .print-footer-kicker-row {
-    max-width: 210px !important;
-    margin: 0 auto 2px !important;
+    max-width: 250px !important;
+    margin: 0 auto 2.5px !important;
     display: flex !important;
     align-items: center !important;
-    gap: 8px !important;
+    gap: 10px !important;
   }
 
   .print-footer-line {
-    height: 1px !important;
+    height: 1.2px !important;
     flex: 1 !important;
   }
 
   .print-footer-line-right {
-    background: linear-gradient(to left, rgba(200, 159, 63, 0.75), transparent) !important;
+    background: linear-gradient(to left, rgba(185, 140, 40, 0.85), transparent) !important;
   }
 
   .print-footer-line-left {
-    background: linear-gradient(to right, rgba(200, 159, 63, 0.75), transparent) !important;
+    background: linear-gradient(to right, rgba(185, 140, 40, 0.85), transparent) !important;
   }
 
   .print-footer-kicker {
-    font-size: 7.5pt !important;
+    font-size: 8.5pt !important;
     font-weight: 700 !important;
-    color: #6b7280 !important;
+    color: #5b6660 !important;
     line-height: 1.2 !important;
   }
 
   .print-footer-author {
-    font-size: 10pt !important;
+    font-size: 11.5pt !important;
     font-weight: 800 !important;
     color: #082d1e !important;
     line-height: 1.25 !important;
@@ -783,30 +824,30 @@
   }
 
   .print-footer-sub {
-    font-size: 8.2pt !important;
+    font-size: 9pt !important;
     font-weight: 700 !important;
-    color: #9e761f !important;
+    color: #96701e !important;
     line-height: 1.25 !important;
-    margin: 1px 0 0 !important;
+    margin: 1.5px 0 0 !important;
   }
 
   /* 4-row (7-8 exam) sheets stay cleanly on 1 A4 page while filling height via repeat(4, 1fr) */
   .print-result-root:has([data-exam-rows="4"]) .print-logo-circle {
-    width: 36px !important;
-    height: 36px !important;
+    width: 50px !important;
+    height: 50px !important;
   }
 
   .print-result-root:has([data-exam-rows="4"]) .print-summary-banner {
-    padding: 3.5px 10px !important;
+    padding: 5px 12px !important;
   }
 
   .print-result-root:has([data-exam-rows="4"]) .print-meta-dl {
-    padding: 4px 7px !important;
-    gap: 3.5px !important;
+    padding: 4.5px 7px !important;
+    gap: 4px !important;
   }
 
   .print-result-root:has([data-exam-rows="4"]) .print-meta-tile {
-    padding: 2.5px 7px !important;
+    padding: 3px 7px !important;
   }
 
   .exams-grid[data-exam-rows="4"] {
@@ -814,12 +855,12 @@
   }
 
   .exams-grid[data-exam-rows="4"] .exam-card-body {
-    padding: 5.5px 11px !important;
-    gap: 3.5px !important;
+    padding: 5px 11px !important;
+    gap: 3px !important;
   }
 
   .exams-grid[data-exam-rows="4"] .print-course-title {
-    font-size: 10.8pt !important;
+    font-size: 10.6pt !important;
     line-height: 1.22 !important;
   }
 
@@ -830,13 +871,13 @@
   }
 
   .exams-grid[data-exam-rows="4"] .print-card-details {
-    padding-top: 3.5px !important;
-    gap: 2.5px !important;
+    padding-top: 3px !important;
+    gap: 2px !important;
   }
 
   .exams-grid[data-exam-rows="4"] .print-card-detail-row {
-    font-size: 9pt !important;
-    line-height: 1.24 !important;
+    font-size: 8.8pt !important;
+    line-height: 1.22 !important;
   }
 
   .exams-grid[data-exam-rows="4"] .print-detail-icon {
@@ -846,7 +887,7 @@
 
   .exams-grid[data-exam-rows="4"] .print-override-note {
     margin-top: 2px !important;
-    font-size: 7.3pt !important;
+    font-size: 7.2pt !important;
     padding: 2px 6px !important;
     line-height: 1.18 !important;
   }
@@ -856,13 +897,25 @@
     padding-top: 2px !important;
   }
 
-  /* Group backlog + 4 rows: compact banner & multi-line location rows so all 7 cards + footer fit 1 page */
+  /* Group backlog + 4 rows: keep all 7 multi-line cards + banner + larger footer inside 1 A4 page */
   .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-main-wrap {
-    gap: 3px !important;
+    gap: 3.5px !important;
   }
 
   .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-content-container {
     gap: 4px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-header-inner {
+    padding: 3px 10px 4px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-institute-title {
+    font-size: 15.5pt !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-semester-text {
+    font-size: 9.5pt !important;
   }
 
   .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-backlog-aside {
@@ -870,13 +923,13 @@
   }
 
   .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-backlog-aside p {
-    font-size: 7.1pt !important;
-    line-height: 1.18 !important;
+    font-size: 7pt !important;
+    line-height: 1.16 !important;
   }
 
   .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-meta-dd {
-    font-size: 9.2pt !important;
-    line-height: 1.18 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.16 !important;
   }
 
   .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .exams-grid[data-exam-rows="4"] {
@@ -884,22 +937,22 @@
   }
 
   .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .exam-card-body {
-    padding: 4.5px 10px !important;
-    gap: 2.5px !important;
-  }
-
-  .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-course-title {
-    font-size: 10.2pt !important;
-    line-height: 1.2 !important;
-  }
-
-  .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-card-details {
-    padding-top: 2.5px !important;
+    padding: 4px 10px !important;
     gap: 2px !important;
   }
 
-  .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-card-detail-row {
-    font-size: 8.5pt !important;
+  .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-course-title {
+    font-size: 10pt !important;
     line-height: 1.18 !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-card-details {
+    padding-top: 2px !important;
+    gap: 1.5px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside):has([data-exam-rows="4"]) .print-card-detail-row {
+    font-size: 8.3pt !important;
+    line-height: 1.16 !important;
   }
 }
