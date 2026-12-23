@@ -705,15 +705,32 @@
   }
 
   .print-meta-dl-backlog {
-    grid-template-columns: repeat(6, 1fr) !important;
+    grid-template-columns: repeat(2, 1fr) !important;
   }
 
   .print-meta-dl-backlog > .print-meta-tile {
-    grid-column: span 2 / span 2 !important;
+    grid-column: span 1 / span 1 !important;
   }
 
-  .print-meta-dl-backlog > .print-tile-highlight {
-    grid-column: span 3 / span 3 !important;
+  .print-meta-dl-backlog > .print-meta-tile:nth-child(1) {
+    order: 2 !important;
+  }
+
+  .print-meta-dl-backlog > .print-meta-tile:nth-child(2) {
+    order: 3 !important;
+  }
+
+  .print-meta-dl-backlog > .print-meta-tile:nth-child(3) {
+    grid-column: 1 / -1 !important;
+    order: 1 !important;
+  }
+
+  .print-meta-dl-backlog > .print-meta-tile:nth-child(4) {
+    order: 4 !important;
+  }
+
+  .print-meta-dl-backlog > .print-meta-tile:nth-child(5) {
+    order: 5 !important;
   }
 
   .print-section-count {
