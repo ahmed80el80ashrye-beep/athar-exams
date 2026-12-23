@@ -413,20 +413,10 @@
     padding: 8mm 10mm !important;
     box-sizing: border-box !important;
   }
-  footer,
-  [role="contentinfo"],
   .athar-3d-stage,
   [class*="blob"],
   .no-print {
     display: none !important;
-  }
-  .print-header {
-    display: flex !important;
-    position: fixed;
-    top: 0;
-    inset-inline: 0;
-    z-index: 50;
-    background: #ffffff !important;
   }
   .exams-grid {
     gap: 6px !important;

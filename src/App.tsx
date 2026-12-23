@@ -96,8 +96,8 @@ export default function App() {
       </main>
 
       {/* Signature Attribution */}
-      <footer className="relative z-10 pb-8 pt-6 px-4 text-center no-print">
-        <div className="max-w-xs mx-auto flex items-center gap-3 mb-2.5 print:mb-1.5">
+      <footer className="relative z-10 pb-8 pt-6 px-4 text-center print:pt-2.5 print:pb-0 print:px-0 print:break-inside-avoid">
+        <div className="max-w-xs mx-auto flex items-center gap-3 mb-2.5 print:mb-1">
           <div className="h-px flex-1 bg-gradient-to-l from-[#C89F3F]/65 to-transparent" />
           <span className="text-[11px] font-bold text-[#96701E] tracking-wide">
             تنفيذ وتطوير
@@ -108,8 +108,12 @@ export default function App() {
         <p className="text-sm sm:text-base print:text-[13px] font-extrabold tracking-wide text-[#082D1E]">
           م. <span className="text-[#9E761F]">أحمد السيد العشري</span>
         </p>
-        <p className="text-xs print:text-[11px] font-medium text-[#4E6559] mt-0.5">
+        <p className="text-xs print:text-[11.5px] font-medium text-[#4E6559] mt-0.5">
           مؤسس منصة أثر التعليمية
+          <span className="hidden print:inline text-[#C89F3F] mx-1.5">·</span>
+          <span dir="ltr" className="hidden print:inline font-mono-num text-[#0B6841] font-bold">
+            hiac-exams.vercel.app
+          </span>
         </p>
       </footer>
     </div>

@@ -52,51 +52,16 @@ export const StudentResult: React.FC<StudentResultProps> = ({
   const sectionText = result.sectionRangeLabel ?? String(result.sectionNo);
 
   return (
-    <div className="w-full print:pt-[48px]">
-      {/* Fixed Print Header — Chrome automatically repeats position:fixed elements across every printed page */}
-      <div className="hidden print-header items-center justify-between gap-3 px-[10mm] pt-[6mm] pb-2 border-b-[1.5px] border-[#C89F3F]/80 bg-white text-[#082D1E]">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-full overflow-hidden bg-white shrink-0 border border-[#0B6841]/25">
-            <img
-              src="/assets/aistudio/LargeTile.scale-400_4deaf98a.png"
-              alt="شعار أثر"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover scale-[1.27] rounded-full"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[13.5px] font-extrabold text-[#082D1E] leading-tight truncate">
-              المعهد العالي للتعاون الزراعي بشبرا الخيمة
-            </p>
-            <p className="text-[12px] font-semibold text-[#475F53] leading-tight">
-              {result.semester}{' '}
-              <span className="text-[#C89F3F] mx-1">·</span>{' '}
-              <span dir="ltr" className="inline-block tabular-nums font-bold text-[#9E761F]">
-                {result.academicYear}
-              </span>
-            </p>
-          </div>
-        </div>
-
-        <div className="text-left shrink-0">
-          <p className="text-[13px] font-extrabold text-[#033B22] tabular-nums">
-            جلوس {result.seatNo}
-          </p>
-          <p className="text-[12px] font-bold text-[#475F53]">
-            {result.committeeLabel} · قسم {sectionText}
-          </p>
-        </div>
-      </div>
-
-      {/* Clean Bright Luminous Header with Deep 3D Animated Background (Screen only; replaced in print by fixed .print-header) */}
-      <header className="relative overflow-hidden athar-header-bright text-[#082D1E] border-b-[3px] border-[#C89F3F]/75 print:hidden">
+    <div className="w-full">
+      {/* Clean Bright Luminous Header with Deep 3D Animated Background */}
+      <header className="relative overflow-hidden athar-header-bright text-[#082D1E] border-b-[3px] border-[#C89F3F]/75 print:bg-white print:text-[#082D1E] print:border-b-2 print:border-[#C89F3F]">
         <div aria-hidden="true" className="athar-3d-stage no-print">
-          <div className="athar-3d-grid-plane" />
+          <div className="athar-3d-grid-plane-header" />
           <div className="athar-3d-ring athar-3d-ring-hdr" />
           <div className="athar-3d-orb athar-3d-orb-1" />
           <div className="athar-3d-orb athar-3d-orb-2" />
         </div>
-        <div className="relative z-10 max-w-3xl mx-auto px-5 pt-4 pb-6 sm:pt-5 sm:pb-7">
+        <div className="relative z-10 max-w-3xl mx-auto px-5 pt-4 pb-6 sm:pt-5 sm:pb-7 print:px-1 print:pt-0 print:pb-2.5">
           {/* Top Action Row */}
           <div className="flex items-center justify-end mb-2 no-print">
             <button
@@ -109,10 +74,10 @@ export const StudentResult: React.FC<StudentResultProps> = ({
             </button>
           </div>
 
-          {/* Centered Brand Identity */}
-          <div className="flex flex-col items-center text-center gap-3">
-            <div className="rounded-full drop-shadow-[0_8px_18px_rgba(11,104,65,0.18)]">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white">
+          {/* Centered Brand Identity (Horizontal clean banner in print) */}
+          <div className="flex flex-col items-center text-center gap-3 print:flex-row print:justify-between print:text-right print:gap-3">
+            <div className="rounded-full drop-shadow-[0_8px_18px_rgba(11,104,65,0.18)] print:drop-shadow-none print:order-2">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 print:w-14 print:h-14 rounded-full overflow-hidden bg-white">
                 <img
                   src="/assets/aistudio/LargeTile.scale-400_4deaf98a.png"
                   alt="شعار أثر"
@@ -122,11 +87,11 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               </div>
             </div>
 
-            <div className="space-y-1">
-              <h1 className="text-[19px] sm:text-[23px] font-extrabold text-[#0B6841] leading-snug">
+            <div className="space-y-1 print:space-y-0.5 print:order-1">
+              <h1 className="text-[19px] sm:text-[23px] print:text-[17px] font-extrabold text-[#0B6841] leading-snug print:text-[#082D1E]">
                 المعهد العالي للتعاون الزراعي بشبرا الخيمة
               </h1>
-              <p className="text-[15px] sm:text-base font-semibold text-[#475F53]">
+              <p className="text-[15px] sm:text-base print:text-[13px] font-semibold text-[#475F53]">
                 {result.semester}{' '}
                 <span className="text-[#C89F3F] mx-1">·</span>{' '}
                 <span dir="ltr" className="inline-block tabular-nums font-bold text-[#9E761F]">
@@ -139,7 +104,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
       </header>
 
       {/* Main Content Container */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-5 pt-6 pb-6 space-y-8 print:px-0 print:pt-2 print:pb-0 print:space-y-3">
+      <div className="max-w-3xl mx-auto px-4 sm:px-5 pt-6 pb-6 space-y-8 print:px-0 print:pt-2.5 print:pb-0 print:space-y-3">
         {/* Group Backlog Clarification Banner when seat isn't individually listed in the committee map */}
         {result.isGroupBacklog && (
           <aside className="p-4 sm:p-5 print:p-2.5 bg-[#FFFBF2] border border-[#E6CFA0] rounded-2xl print:rounded-xl space-y-1.5 print:space-y-1 print-break-inside-avoid">
@@ -160,7 +125,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
           <div className="bg-gradient-to-b from-[#EFF4EF] to-[#E7EFE7] px-5 py-5 sm:px-8 sm:py-6 print:px-4 print:py-2.5 print:bg-[#F5F8F4] border-b-2 border-[#C9A452]/45 flex flex-col gap-4 print:gap-1.5">
             {result.studentName && (
               <div className="text-center sm:text-right print:text-right pb-3.5 print:pb-1.5 border-b border-[#C9A452]/30">
-                <p className="text-[11.5px] sm:text-xs print:text-[13px] font-bold text-[#5E7066] mb-0.5">
+                <p className="text-[11.5px] sm:text-xs print:text-[12.5px] font-bold text-[#5E7066] mb-0.5">
                   اسم الطالب
                 </p>
                 <p className="text-[20px] sm:text-[23px] print:text-[16px] font-extrabold text-[#042013] leading-snug">
@@ -190,16 +155,16 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="btn-3d-emerald w-full inline-flex items-center justify-center gap-2 font-extrabold text-[15px] sm:text-[16px] px-3 sm:px-4 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
+                className="btn-3d-emerald w-full inline-flex items-center justify-center gap-2 font-extrabold text-[16px] px-4 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
               >
                 <FileDown className="w-5 h-5 text-[#F0D58A] shrink-0" />
-                <span className="whitespace-nowrap">طباعة / حفظ PDF</span>
+                <span className="whitespace-nowrap">تحميل PDF</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleShare}
-                className="btn-3d-gold-pair w-full inline-flex items-center justify-center gap-2 font-extrabold text-[15px] sm:text-[16px] px-3 sm:px-4 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
+                className="btn-3d-gold-pair w-full inline-flex items-center justify-center gap-2 font-extrabold text-[16px] px-4 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
               >
                 {copied ? (
                   <Check className="w-5 h-5 text-[#062214] shrink-0 stroke-[2.5]" />
@@ -267,14 +232,6 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               </dd>
             </div>
           </dl>
-
-          {/* Compact Print-Only Attribution inside Seat Card (replaces site footer in PDF) */}
-          <div className="hidden print:flex items-center justify-between px-4 py-1.5 bg-[#F5F8F4] border-t border-[#DCE6DE] text-[12px] font-bold text-[#4E6559]">
-            <span>م. أحمد السيد العشري</span>
-            <span dir="ltr" className="font-mono-num text-[#0B6841]">
-              أثر · hiac-exams.vercel.app
-            </span>
-          </div>
         </section>
 
         {/* Theoretical Exams Schedule — Attached cleanly to cards in PDF */}
