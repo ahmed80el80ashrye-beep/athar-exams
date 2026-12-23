@@ -134,14 +134,15 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                 {result.seatNo}
               </p>
 
-              {(result.studentNameStatus === 'confirmed' || result.studentNameStatus === 'corrected') &&
-              result.studentName ? (
+              {result.studentName ? (
                 <div className="mt-3.5 pt-3 print:mt-1.5 print:pt-1.5 border-t border-[#C9A452]/35">
                   <p className="text-[20px] sm:text-[23px] print:text-[16px] font-extrabold text-[#042013] leading-[1.45]">
                     {result.studentName}
                   </p>
                 </div>
               ) : result.studentNameStatus === 'needs_review' ||
+                result.studentNameStatus === 'unresolved' ||
+                result.studentNameStatus === 'seat_unresolved' ||
                 result.studentNameStatus === 'unreadable_seat' ||
                 result.studentNameStatus === 'not_in_site' ? (
                 <p className="mt-2.5 print:mt-1 text-[13px] sm:text-[13.5px] print:text-[12px] font-semibold text-[#7A6329] leading-relaxed">

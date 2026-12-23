@@ -115,12 +115,12 @@ async function loadDataset(): Promise<ScheduleDataset> {
   return loadingPromise;
 }
 
-const VERIFIED_STATUSES = new Set([
-  'confirmed',
-  'corrected',
-  'agree',
-  'agree_alt_differs',
-  'corrected_lexicon',
+const BLOCKED_NAME_STATUSES = new Set([
+  'needs_review',
+  'unresolved',
+  'seat_unresolved',
+  'not_in_site',
+  'unreadable_seat',
 ]);
 
 function resolveStudentRecord(entry: StudentRecord | string | undefined): {
@@ -136,22 +136,18 @@ function resolveStudentRecord(entry: StudentRecord | string | undefined): {
   const rawStatus = entry.status?.trim() ?? '';
   const rawName = entry.name?.trim() ?? '';
 
-  if (VERIFIED_STATUSES.has(rawStatus) && rawName) {
+  if (BLOCKED_NAME_STATUSES.has(rawStatus)) {
+    return {
+      studentNameStatus: rawStatus as StudentNameStatus,
+    };
+  }
+
+  if (rawName) {
     return {
       studentName: rawName,
       studentNameStatus:
         rawStatus === 'corrected' || rawStatus === 'corrected_lexicon' ? 'corrected' : 'confirmed',
     };
-  }
-
-  if (rawStatus === 'not_in_site') {
-    return { studentNameStatus: 'not_in_site' };
-  }
-  if (rawStatus === 'unreadable_seat' || rawStatus === 'seat_unresolved') {
-    return { studentNameStatus: 'unreadable_seat' };
-  }
-  if (rawStatus === 'needs_review' || rawStatus) {
-    return { studentNameStatus: 'needs_review' };
   }
 
   return {};

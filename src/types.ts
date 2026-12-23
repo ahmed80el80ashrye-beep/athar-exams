@@ -58,6 +58,8 @@ export type StudentNameStatus =
   | 'confirmed'
   | 'corrected'
   | 'needs_review'
+  | 'unresolved'
+  | 'seat_unresolved'
   | 'unreadable_seat'
   | 'not_in_site';
 
