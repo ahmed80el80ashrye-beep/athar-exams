@@ -118,16 +118,15 @@ export const StudentResult: React.FC<StudentResultProps> = ({
             <div className="contents print-td">
               {/* Main Content Container */}
               <div className="print-content-container max-w-3xl mx-auto px-4 sm:px-5 pt-6 pb-6 space-y-8">
-        {/* Group Backlog Clarification Banner when seat isn't individually listed in the committee map */}
+        {/* Group Backlog Clarification Banner when seat is in collective backlog committee */}
         {result.isGroupBacklog && (
-          <aside className="print-backlog-aside p-4 sm:p-5 bg-[#FFFBF2] border border-[#E6CFA0] rounded-2xl space-y-1.5 print-break-inside-avoid">
-            <p className="text-[14px] sm:text-[15px] font-extrabold text-[#082D1E]">
-              رقم الجلوس{' '}
-              <span className="font-mono-num text-[#96701E]">({result.seatNo})</span>{' '}
-              مش مدرج في خريطة اللجان المنشورة بشكل فردي.
+          <aside className="print-backlog-aside p-4 sm:p-5 bg-[#F6FAF7] border border-[#B8D8C3] rounded-2xl space-y-1.5 print-break-inside-avoid">
+            <p className="text-[14px] sm:text-[15px] font-extrabold text-[#0B6841] flex items-center gap-1.5">
+              <span>📌</span>
+              <span>تنبيه لطلبة الإعادة والتخلفات:</span>
             </p>
-            <p className="text-[13px] sm:text-[14px] text-[#3F5349] leading-relaxed">
-              ده مش معناه إن الرقم غلط. الطلبة اللي مش مدرجين بأرقام فردية في الخريطة — الباقون للإعادة والتخلفات، وطلبة من الخارج أول فرصة — بيتجمعوا لهذه الفرقة والشعبة في اللجنة الموضحة بالأسفل ({locationLabel} · {result.periodLabel}). راجع موادك ومواعيدها من الجدول، ولو حسّيت إن الرقم اتكتب غلط جرّب تاني.
+            <p className="text-[13px] sm:text-[14px] text-[#2E453A] leading-relaxed">
+              الفرقة والشعبة والمواد محددة من نطاق رقم الجلوس، والجدول بالأسفل يعرض <strong>كافة مواد الشعبة</strong>؛ لو أنت معيد تمتحن فقط في <strong>المواد المقررة عليك</strong>، يُرجى مراجعة المواد المتبقية عليك في شؤون الطلاب.
             </p>
           </aside>
         )}
@@ -249,8 +248,8 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               <dt className="print-meta-dt text-[12px] sm:text-[13px] font-semibold text-[#F6E1A1] mb-1">
                 {result.sectionRangeLabel ? 'الأقسام' : 'رقم القسم'}
               </dt>
-              <dd className="print-meta-dd font-mono-num font-extrabold text-[19px] sm:text-[21px] text-white leading-[1.45]">
-                {result.sectionRangeLabel ? `الأقسام (${sectionText})` : `قسم (${sectionText})`}
+              <dd className="print-meta-dd font-mono-num font-extrabold text-[18px] sm:text-[20px] text-white leading-[1.45] whitespace-nowrap">
+                {result.sectionRangeLabel ? `(${sectionText})` : `قسم (${sectionText})`}
               </dd>
             </div>
           </dl>
