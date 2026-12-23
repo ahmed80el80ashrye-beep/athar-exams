@@ -265,18 +265,13 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               <dt className="print-meta-dt text-[12px] sm:text-[13px] font-semibold text-[#F6E1A1] mb-1">
                 {result.sectionRangeLabel ? 'الأقسام' : 'رقم القسم'}
               </dt>
-              <dd className="print-meta-dd font-mono-num font-extrabold text-[18px] sm:text-[20px] text-white leading-[1.45] whitespace-nowrap">
+              <dd className="print-meta-dd font-extrabold text-[19px] sm:text-[21px] text-white tabular-nums leading-[1.45]">
                 {result.sectionRangeLabel ? (
                   <span dir="ltr" className="inline-block">
                     ({sectionText})
                   </span>
                 ) : (
-                  <>
-                    قسم{' '}
-                    <span dir="ltr" className="inline-block">
-                      ({sectionText})
-                    </span>
-                  </>
+                  `قسم (${sectionText})`
                 )}
               </dd>
             </div>

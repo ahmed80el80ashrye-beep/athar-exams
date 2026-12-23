@@ -6,6 +6,7 @@ import {
   StudentNameStatus,
   StudentRecord,
 } from '../types';
+import { formatStudentName } from './formatStudentName';
 
 interface ScheduleDataset {
   meta: {
@@ -129,12 +130,12 @@ function resolveStudentRecord(entry: StudentRecord | string | undefined): {
 } {
   if (!entry) return {};
   if (typeof entry === 'string') {
-    const trimmed = entry.trim();
+    const trimmed = formatStudentName(entry);
     return trimmed ? { studentName: trimmed, studentNameStatus: 'confirmed' } : {};
   }
 
   const rawStatus = entry.status?.trim() ?? '';
-  const rawName = entry.name?.trim() ?? '';
+  const rawName = formatStudentName(entry.name);
 
   if (BLOCKED_NAME_STATUSES.has(rawStatus)) {
     return {
