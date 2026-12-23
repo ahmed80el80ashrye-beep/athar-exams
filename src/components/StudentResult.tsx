@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { LookupResult } from '../types';
 import {
   FileDown,
@@ -8,8 +8,10 @@ import {
   MapPin,
   Calendar,
   Clock,
+  Loader2,
 } from 'lucide-react';
 import { formatLocationLabel } from '../utils/formatLocation';
+import { downloadResultPdf } from '../utils/exportResultPdf';
 
 interface StudentResultProps {
   result: LookupResult;
@@ -28,8 +30,22 @@ export const StudentResult: React.FC<StudentResultProps> = ({
   onResetSearch,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+  const resultRootRef = useRef<HTMLDivElement>(null);
 
   const locationLabel = formatLocationLabel(result.location);
+
+  const handleDownloadPdf = async () => {
+    if (!resultRootRef.current || isDownloadingPdf) return;
+    setIsDownloadingPdf(true);
+    try {
+      await downloadResultPdf(resultRootRef.current, result.seatNo);
+    } catch {
+      window.print();
+    } finally {
+      setIsDownloadingPdf(false);
+    }
+  };
 
   const handleShare = async () => {
     const shareUrl = `${window.location.origin}/?seat=${encodeURIComponent(String(result.seatNo))}`;
@@ -55,60 +71,69 @@ export const StudentResult: React.FC<StudentResultProps> = ({
   const sectionText = result.sectionRangeLabel ?? String(result.sectionNo);
 
   return (
-    <div className="w-full print-result-root">
+    <div ref={resultRootRef} className="w-full print-result-root">
       <div className="w-full print-main-wrap">
-        {/* Clean Bright Luminous Header with Deep 3D Animated Background */}
-        <header className="print-site-header relative overflow-hidden athar-header-bright text-[#082D1E] border-b-[3px] border-[#C89F3F]/75 print:bg-white print:text-[#082D1E] print:border-b-2 print:border-[#C89F3F]">
-          <div aria-hidden="true" className="athar-3d-stage no-print">
-            <div className="athar-3d-grid-plane-header" />
-            <div className="athar-3d-ring athar-3d-ring-hdr" />
-            <div className="athar-3d-orb athar-3d-orb-1" />
-            <div className="athar-3d-orb athar-3d-orb-2" />
-          </div>
-          <div className="print-header-inner relative z-10 max-w-3xl mx-auto px-5 pt-4 pb-6 sm:pt-5 sm:pb-7">
-            {/* Top Action Row */}
-            <div className="flex items-center justify-end mb-2 no-print">
-              <button
-                type="button"
-                onClick={onResetSearch}
-                className="btn-3d-gold-pair inline-flex items-center gap-2 font-extrabold text-sm px-4 py-2 rounded-xl cursor-pointer min-h-[42px]"
-              >
-                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-                <span>بحث آخر</span>
-              </button>
-            </div>
-
-            {/* Centered Brand Identity (Horizontal clean banner in print) */}
-            <div className="print-brand-row flex flex-col items-center text-center gap-3">
-              <div className="print-logo-wrap rounded-full drop-shadow-[0_8px_18px_rgba(11,104,65,0.18)]">
-                <div className="print-logo-circle w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white">
-                  <img
-                    src="/assets/aistudio/LargeTile.scale-400_4deaf98a.png"
-                    alt="شعار أثر"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover scale-[1.27] rounded-full"
-                  />
+        <div className="contents print-thead">
+          <div className="contents print-tr">
+            <div className="contents print-td">
+              {/* Clean Bright Luminous Header with Deep 3D Animated Background */}
+              <header className="print-site-header relative overflow-hidden athar-header-bright text-[#082D1E] border-b-[3px] border-[#C89F3F]/75 print:bg-white print:text-[#082D1E] print:border-b-2 print:border-[#C89F3F]">
+                <div aria-hidden="true" className="athar-3d-stage no-print">
+                  <div className="athar-3d-grid-plane-header" />
+                  <div className="athar-3d-ring athar-3d-ring-hdr" />
+                  <div className="athar-3d-orb athar-3d-orb-1" />
+                  <div className="athar-3d-orb athar-3d-orb-2" />
                 </div>
-              </div>
+                <div className="print-header-inner relative z-10 max-w-3xl mx-auto px-5 pt-4 pb-6 sm:pt-5 sm:pb-7">
+                  {/* Top Action Row */}
+                  <div className="flex items-center justify-end mb-2 no-print">
+                    <button
+                      type="button"
+                      onClick={onResetSearch}
+                      className="btn-3d-gold-pair inline-flex items-center gap-2 font-extrabold text-sm px-4 py-2 rounded-xl cursor-pointer min-h-[42px]"
+                    >
+                      <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                      <span>بحث آخر</span>
+                    </button>
+                  </div>
 
-              <div className="print-brand-text space-y-1">
-                <h1 className="print-institute-title text-[19px] sm:text-[23px] font-extrabold text-[#0B6841] leading-snug">
-                  المعهد العالي للتعاون الزراعي بشبرا الخيمة
-                </h1>
-                <p className="print-semester-text text-[15px] sm:text-base font-semibold text-[#475F53]">
-                  {result.semester}{' '}
-                  <span className="text-[#C89F3F] mx-1">·</span>{' '}
-                  <span dir="ltr" className="inline-block tabular-nums font-bold text-[#9E761F]">
-                    {result.academicYear}
-                  </span>
-                </p>
-              </div>
+                  {/* Centered Brand Identity (Horizontal clean banner in print) */}
+                  <div className="print-brand-row flex flex-col items-center text-center gap-3">
+                    <div className="print-logo-wrap rounded-full drop-shadow-[0_8px_18px_rgba(11,104,65,0.18)]">
+                      <div className="print-logo-circle w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white">
+                        <img
+                          src="/assets/aistudio/LargeTile.scale-400_4deaf98a.png"
+                          alt="شعار أثر"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover scale-[1.27] rounded-full"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="print-brand-text space-y-1">
+                      <h1 className="print-institute-title text-[19px] sm:text-[23px] font-extrabold text-[#0B6841] leading-snug">
+                        المعهد العالي للتعاون الزراعي بشبرا الخيمة
+                      </h1>
+                      <p className="print-semester-text text-[15px] sm:text-base font-semibold text-[#475F53]">
+                        {result.semester}{' '}
+                        <span className="text-[#C89F3F] mx-1">·</span>{' '}
+                        <span dir="ltr" className="inline-block tabular-nums font-bold text-[#9E761F]">
+                          {result.academicYear}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </header>
             </div>
           </div>
-        </header>
+        </div>
 
-        {/* Main Content Container */}
-        <div className="print-content-container max-w-3xl mx-auto px-4 sm:px-5 pt-6 pb-6 space-y-8">
+        <div className="contents print-tbody">
+          <div className="contents print-tr">
+            <div className="contents print-td">
+              {/* Main Content Container */}
+              <div className="print-content-container max-w-3xl mx-auto px-4 sm:px-5 pt-6 pb-6 space-y-8">
         {/* Group Backlog Clarification Banner when seat isn't individually listed in the committee map */}
         {result.isGroupBacklog && (
           <aside className="print-backlog-aside p-4 sm:p-5 bg-[#FFFBF2] border border-[#E6CFA0] rounded-2xl space-y-1.5 print-break-inside-avoid">
@@ -165,11 +190,19 @@ export const StudentResult: React.FC<StudentResultProps> = ({
             <div className="grid grid-cols-2 gap-3.5 no-print">
               <button
                 type="button"
-                onClick={() => window.print()}
-                className="btn-3d-emerald w-full inline-flex items-center justify-center gap-2 font-extrabold text-[16px] px-4 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
+                onClick={handleDownloadPdf}
+                disabled={isDownloadingPdf}
+                aria-busy={isDownloadingPdf}
+                className="btn-3d-emerald w-full inline-flex items-center justify-center gap-2 font-extrabold text-[16px] px-4 py-3.5 rounded-2xl cursor-pointer min-h-[54px] disabled:opacity-75 disabled:cursor-wait"
               >
-                <FileDown className="w-5 h-5 text-[#F0D58A] shrink-0" />
-                <span className="whitespace-nowrap">تحميل PDF</span>
+                {isDownloadingPdf ? (
+                  <Loader2 className="w-5 h-5 text-[#F0D58A] shrink-0 animate-spin" />
+                ) : (
+                  <FileDown className="w-5 h-5 text-[#F0D58A] shrink-0" />
+                )}
+                <span className="whitespace-nowrap">
+                  {isDownloadingPdf ? 'جاري التحميل...' : 'تحميل PDF'}
+                </span>
               </button>
 
               <button
@@ -342,7 +375,10 @@ export const StudentResult: React.FC<StudentResultProps> = ({
             أخوكم أحمد السيد العشري
           </p>
         </aside>
-      </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Compact Print-Only Bottom Footer matching Search Screen Attribution */}
