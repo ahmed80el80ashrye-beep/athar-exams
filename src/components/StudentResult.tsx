@@ -1,7 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { LookupResult } from '../types';
 import {
-  FileDown,
   Printer,
   ArrowRight,
   Share2,
@@ -9,10 +8,8 @@ import {
   MapPin,
   Calendar,
   Clock,
-  Loader2,
 } from 'lucide-react';
 import { formatLocationLabel } from '../utils/formatLocation';
-import { downloadResultPdf } from '../utils/exportResultPdf';
 
 interface StudentResultProps {
   result: LookupResult;
@@ -31,22 +28,8 @@ export const StudentResult: React.FC<StudentResultProps> = ({
   onResetSearch,
 }) => {
   const [copied, setCopied] = useState(false);
-  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
-  const resultRootRef = useRef<HTMLDivElement>(null);
 
   const locationLabel = formatLocationLabel(result.location);
-
-  const handleDownloadPdf = async () => {
-    if (!resultRootRef.current || isDownloadingPdf) return;
-    setIsDownloadingPdf(true);
-    try {
-      await downloadResultPdf(resultRootRef.current, result.seatNo);
-    } catch {
-      window.print();
-    } finally {
-      setIsDownloadingPdf(false);
-    }
-  };
 
   const handleShare = async () => {
     const shareUrl = `${window.location.origin}/?seat=${encodeURIComponent(String(result.seatNo))}`;
@@ -72,7 +55,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
   const sectionText = result.sectionRangeLabel ?? String(result.sectionNo);
 
   return (
-    <div ref={resultRootRef} className="w-full print-result-root">
+    <div className="w-full print-result-root">
       <div className="w-full print-main-wrap">
         <div className="contents print-thead">
           <div className="contents print-tr">
@@ -188,16 +171,16 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               ) : null}
             </div>
 
-            <div className="flex flex-col gap-2.5 no-print">
+            <div className="flex flex-col gap-3 no-print">
               <div className="grid grid-cols-2 gap-3.5">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="btn-3d-emerald w-full inline-flex items-center justify-center gap-2 font-extrabold text-[15px] sm:text-[16px] px-3.5 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
+                  className="btn-3d-emerald w-full inline-flex items-center justify-center gap-2 font-extrabold text-[14px] sm:text-[15.5px] px-3.5 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
                   title="حفظ ملف PDF بنص حقيقي أصلي قابل للنسخ والتعديل في Word وAcrobat"
                 >
                   <Printer className="w-5 h-5 text-[#F0D58A] shrink-0" />
-                  <span className="whitespace-nowrap text-[13.5px] sm:text-[15px]">حفظ PDF قابل للنسخ</span>
+                  <span className="whitespace-nowrap">حفظ PDF قابل للنسخ</span>
                 </button>
 
                 <button
@@ -214,25 +197,9 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-2 px-1 pt-0.5 text-[12px] sm:text-[12.5px]">
-                <span className="flex items-center gap-1.5 font-bold text-[#0B6841]">
-                  <Check className="w-3.5 h-3.5 text-[#0B6841] stroke-[3]" />
-                  نص أصلي قابل للتحديد والتعديل (A4)
-                </span>
-
-                <button
-                  type="button"
-                  onClick={handleDownloadPdf}
-                  disabled={isDownloadingPdf}
-                  className="inline-flex items-center gap-1.5 font-bold text-[#826019] hover:text-[#0B6841] underline decoration-[#C89F3F]/60 underline-offset-4 cursor-pointer disabled:opacity-60 transition-colors"
-                >
-                  {isDownloadingPdf ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0B6841]" />
-                  ) : (
-                    <FileDown className="w-3.5 h-3.5 text-[#9E761F]" />
-                  )}
-                  <span>{isDownloadingPdf ? 'جاري التحميل...' : 'أو تحميل PDF مباشر'}</span>
-                </button>
+              <div className="flex items-center justify-center gap-1.5 text-[12.5px] font-bold text-[#0B6841] bg-[#F0F6F2] py-1.5 px-3 rounded-xl border border-[#D5E3D8]">
+                <Check className="w-4 h-4 text-[#0B6841] stroke-[3]" />
+                <span>مستند A4 رسمي بنص أصلي قابل للنسخ والتعديل والبحث</span>
               </div>
             </div>
           </div>

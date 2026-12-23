@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { HeroSearch } from './components/HeroSearch';
 import { StudentResult } from './components/StudentResult';
 import { BacklogBlock, LookupResult } from './types';
-import { lookupSeat, SeatNotFoundError } from './utils/lookup';
+import { lookupSeat, SeatNotFoundError, preloadAllData } from './utils/lookup';
 
 export default function App() {
   const [lookupResult, setLookupResult] = useState<LookupResult | null>(null);
@@ -40,6 +40,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    preloadAllData();
     const params = new URLSearchParams(window.location.search);
     const seat = params.get('seat');
     if (seat && seat.trim()) {

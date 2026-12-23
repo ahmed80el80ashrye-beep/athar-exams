@@ -267,3 +267,10 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
 
   throw new SeatNotFoundError(seatNum, db.backlogBlocks ?? []);
 }
+
+export function preloadAllData() {
+  loadDataset().catch(() => {});
+  (['y1', 'y2', 'y3', 'y4'] as YearShard[]).forEach((shard) => {
+    loadStudentInfo(0, shard).catch(() => {});
+  });
+}
