@@ -139,6 +139,9 @@ export const StudentResult: React.FC<StudentResultProps> = ({
 
               {result.studentName ? (
                 <div className="print-student-name-wrap mt-3.5 pt-3 border-t border-[#C9A452]/35">
+                  <p className="hidden print:block print-seat-label print-student-label">
+                    اسم الطالب
+                  </p>
                   <p className="print-student-name-text text-[20px] sm:text-[23px] font-extrabold text-[#042013] leading-[1.45]">
                     {result.studentName}
                   </p>
@@ -149,6 +152,9 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                 result.studentNameStatus === 'unreadable_seat' ||
                 result.studentNameStatus === 'not_in_site' ? (
                 <div className="print-student-name-wrap">
+                  <p className="hidden print:block print-seat-label print-student-label">
+                    اسم الطالب
+                  </p>
                   <p className="print-student-review-text mt-2.5 text-[13px] sm:text-[13.5px] font-semibold text-[#7A6329] leading-relaxed">
                     الاسم قيد المراجعة، راجع شؤون الطلاب
                   </p>
