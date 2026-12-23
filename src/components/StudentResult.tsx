@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { LookupResult } from '../types';
 import {
   FileDown,
+  Printer,
   ArrowRight,
   Share2,
   Check,
@@ -187,36 +188,52 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               ) : null}
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 no-print">
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                disabled={isDownloadingPdf}
-                aria-busy={isDownloadingPdf}
-                className="btn-3d-emerald w-full inline-flex items-center justify-center gap-2 font-extrabold text-[16px] px-4 py-3.5 rounded-2xl cursor-pointer min-h-[54px] disabled:opacity-75 disabled:cursor-wait"
-              >
-                {isDownloadingPdf ? (
-                  <Loader2 className="w-5 h-5 text-[#F0D58A] shrink-0 animate-spin" />
-                ) : (
-                  <FileDown className="w-5 h-5 text-[#F0D58A] shrink-0" />
-                )}
-                <span className="whitespace-nowrap">
-                  {isDownloadingPdf ? 'جاري التحميل...' : 'تحميل PDF'}
-                </span>
-              </button>
+            <div className="flex flex-col gap-2.5 no-print">
+              <div className="grid grid-cols-2 gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="btn-3d-emerald w-full inline-flex items-center justify-center gap-2 font-extrabold text-[15px] sm:text-[16px] px-3.5 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
+                  title="حفظ ملف PDF بنص حقيقي أصلي قابل للنسخ والتعديل في Word وAcrobat"
+                >
+                  <Printer className="w-5 h-5 text-[#F0D58A] shrink-0" />
+                  <span className="whitespace-nowrap">طباعة / حفظ PDF</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={handleShare}
-                className="btn-3d-gold-pair w-full inline-flex items-center justify-center gap-2 font-extrabold text-[16px] px-4 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
-              >
-                {copied ? (
-                  <Check className="w-5 h-5 text-[#062214] shrink-0 stroke-[2.5]" />
-                ) : (
-                  <Share2 className="w-5 h-5 text-[#062214] shrink-0 stroke-[2.3]" />
-                )}
-                <span className="whitespace-nowrap">{copied ? 'تم النسخ' : 'مشاركة'}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  className="btn-3d-gold-pair w-full inline-flex items-center justify-center gap-2 font-extrabold text-[15px] sm:text-[16px] px-4 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
+                >
+                  {copied ? (
+                    <Check className="w-5 h-5 text-[#062214] shrink-0 stroke-[2.5]" />
+                  ) : (
+                    <Share2 className="w-5 h-5 text-[#062214] shrink-0 stroke-[2.3]" />
+                  )}
+                  <span className="whitespace-nowrap">{copied ? 'تم النسخ' : 'مشاركة'}</span>
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 px-1 pt-0.5 text-[12px] sm:text-[12.5px]">
+                <span className="flex items-center gap-1.5 font-bold text-[#0B6841]">
+                  <Check className="w-3.5 h-3.5 text-[#0B6841] stroke-[3]" />
+                  نص أصلي قابل للتحديد والتعديل (A4)
+                </span>
+
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={isDownloadingPdf}
+                  className="inline-flex items-center gap-1.5 font-bold text-[#826019] hover:text-[#0B6841] underline decoration-[#C89F3F]/60 underline-offset-4 cursor-pointer disabled:opacity-60 transition-colors"
+                >
+                  {isDownloadingPdf ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0B6841]" />
+                  ) : (
+                    <FileDown className="w-3.5 h-3.5 text-[#9E761F]" />
+                  )}
+                  <span>{isDownloadingPdf ? 'جاري التحميل...' : 'أو تحميل PDF مباشر'}</span>
+                </button>
+              </div>
             </div>
           </div>
 

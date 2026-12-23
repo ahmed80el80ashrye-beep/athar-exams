@@ -210,7 +210,7 @@ export async function downloadResultPdf(
     );
 
     const canvas = await domToCanvas(captureBox, {
-      scale: 2.25,
+      scale: 3.0,
       width: targetWidth,
       height: targetHeight,
       backgroundColor: '#ffffff',
@@ -235,8 +235,8 @@ export async function downloadResultPdf(
     const pageHeightPx = Math.round((targetWidth * pageHeightMm) / pageWidthMm);
 
     if (targetHeight <= pageHeightPx * 1.03) {
-      const imgData = canvas.toDataURL('image/jpeg', 0.96);
-      pdf.addImage(imgData, 'JPEG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');
+      const imgData = canvas.toDataURL('image/png');
+      pdf.addImage(imgData, 'PNG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'SLOW');
     } else {
       // Multi-page slice fallback if schedule ever exceeds 1 A4 page
       const scaleRatio = canvas.width / targetWidth;
@@ -264,10 +264,10 @@ export async function downloadResultPdf(
             canvas.width,
             chunkHeight
           );
-          const chunkImg = pageCanvas.toDataURL('image/jpeg', 0.96);
+          const chunkImg = pageCanvas.toDataURL('image/png');
           const chunkHeightMm = (chunkHeight / canvas.width) * pageWidthMm;
           if (pageIdx > 0) pdf.addPage();
-          pdf.addImage(chunkImg, 'JPEG', 0, 0, pageWidthMm, chunkHeightMm, undefined, 'FAST');
+          pdf.addImage(chunkImg, 'PNG', 0, 0, pageWidthMm, chunkHeightMm, undefined, 'SLOW');
         }
         yOffset += chunkHeight;
         pageIdx += 1;
