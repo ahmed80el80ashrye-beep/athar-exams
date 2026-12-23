@@ -54,9 +54,23 @@ export interface ReviewNote {
   detail: string;
 }
 
+export type StudentNameStatus =
+  | 'confirmed'
+  | 'corrected'
+  | 'needs_review'
+  | 'unreadable_seat'
+  | 'not_in_site';
+
+export interface StudentRecord {
+  name: string;
+  code: string;
+  status: string;
+}
+
 export interface LookupResult {
   seatNo: number;
   studentName?: string;
+  studentNameStatus?: StudentNameStatus;
   isGroupBacklog?: boolean;
   sectionRangeLabel?: string;
   year: string;

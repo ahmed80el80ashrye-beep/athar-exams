@@ -124,19 +124,8 @@ export const StudentResult: React.FC<StudentResultProps> = ({
 
         {/* Elevated 3D Student Summary Card */}
         <section className="card-3d-surface rounded-[28px] print:rounded-2xl overflow-hidden print-break-inside-avoid">
-          {/* Mint-Tinted Seat Number & Bold Student Name */}
+          {/* Mint-Tinted Seat Number & Verified Student Name */}
           <div className="bg-gradient-to-b from-[#EFF4EF] to-[#E7EFE7] px-5 py-5 sm:px-8 sm:py-6 print:px-4 print:py-2.5 print:bg-[#F5F8F4] border-b-2 border-[#C9A452]/45 flex flex-col gap-4 print:gap-1.5">
-            {result.studentName && (
-              <div className="text-center sm:text-right print:text-right pb-3.5 print:pb-1.5 border-b border-[#C9A452]/35">
-                <p className="text-[12px] sm:text-[13px] print:text-[12.5px] font-bold text-[#5E7066] mb-1 print:mb-0.5">
-                  اسم الطالب
-                </p>
-                <p className="text-[20px] sm:text-[24px] print:text-[16.5px] font-extrabold text-[#042013] leading-[1.45]">
-                  {result.studentName}
-                </p>
-              </div>
-            )}
-
             <div className="text-center">
               <p className="text-sm print:text-[13px] font-bold text-[#516359] mb-1 print:mb-0">
                 رقم الجلوس
@@ -144,6 +133,21 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               <p className="font-mono-num text-[46px] sm:text-[52px] print:text-[32px] leading-none font-extrabold text-[#033B22] tracking-tight">
                 {result.seatNo}
               </p>
+
+              {(result.studentNameStatus === 'confirmed' || result.studentNameStatus === 'corrected') &&
+              result.studentName ? (
+                <div className="mt-3.5 pt-3 print:mt-1.5 print:pt-1.5 border-t border-[#C9A452]/35">
+                  <p className="text-[20px] sm:text-[23px] print:text-[16px] font-extrabold text-[#042013] leading-[1.45]">
+                    {result.studentName}
+                  </p>
+                </div>
+              ) : result.studentNameStatus === 'needs_review' ||
+                result.studentNameStatus === 'unreadable_seat' ||
+                result.studentNameStatus === 'not_in_site' ? (
+                <p className="mt-2.5 print:mt-1 text-[13px] sm:text-[13.5px] print:text-[12px] font-semibold text-[#7A6329] leading-relaxed">
+                  الاسم قيد المراجعة، راجع شؤون الطلاب
+                </p>
+              ) : null}
             </div>
 
             <div className="grid grid-cols-2 gap-3.5 no-print">

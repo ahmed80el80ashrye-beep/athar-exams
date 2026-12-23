@@ -1,4 +1,11 @@
-import { BacklogBlock, ExamEntry, LookupResult, SeatAllocation } from '../types';
+import {
+  BacklogBlock,
+  ExamEntry,
+  LookupResult,
+  SeatAllocation,
+  StudentNameStatus,
+  StudentRecord,
+} from '../types';
 
 interface ScheduleDataset {
   meta: {
@@ -60,22 +67,16 @@ const DEPT_BANDS: DeptBand[] = [
 
 let cachedDataset: ScheduleDataset | null = null;
 let loadingPromise: Promise<ScheduleDataset> | null = null;
-const cachedStudentMaps: Partial<Record<YearShard, Record<string, string>>> = {};
-const studentLoadingPromises: Partial<Record<YearShard, Promise<Record<string, string>>>> = {};
+const cachedStudentMaps: Partial<Record<YearShard, Record<string, StudentRecord | string>>> = {};
+const studentLoadingPromises: Partial<
+  Record<YearShard, Promise<Record<string, StudentRecord | string>>>
+> = {};
 
 function shardForYearKey(yearKey: string): YearShard {
   if (yearKey === 'year1') return 'y1';
   if (yearKey === 'year2') return 'y2';
   if (yearKey === 'year3') return 'y3';
   return 'y4';
-}
-
-function shardForSeat(seatNum: number): YearShard | null {
-  if (seatNum >= 32001 && seatNum <= 45000) return 'y1';
-  if (seatNum >= 24001 && seatNum <= 32000) return 'y2';
-  if (seatNum >= 14001 && seatNum <= 24000) return 'y3';
-  if (seatNum >= 1 && seatNum <= 14000) return 'y4';
-  return null;
 }
 
 function normalizeDigits(input: string): string {
@@ -114,16 +115,59 @@ async function loadDataset(): Promise<ScheduleDataset> {
   return loadingPromise;
 }
 
-const ENABLE_STUDENT_NAMES = false;
+const VERIFIED_STATUSES = new Set([
+  'confirmed',
+  'corrected',
+  'agree',
+  'agree_alt_differs',
+  'corrected_lexicon',
+]);
 
-async function loadStudentName(seatNum: number, shard: YearShard | null): Promise<string | undefined> {
-  if (!ENABLE_STUDENT_NAMES || !shard) return undefined;
+function resolveStudentRecord(entry: StudentRecord | string | undefined): {
+  studentName?: string;
+  studentNameStatus?: StudentNameStatus;
+} {
+  if (!entry) return {};
+  if (typeof entry === 'string') {
+    const trimmed = entry.trim();
+    return trimmed ? { studentName: trimmed, studentNameStatus: 'confirmed' } : {};
+  }
+
+  const rawStatus = entry.status?.trim() ?? '';
+  const rawName = entry.name?.trim() ?? '';
+
+  if (VERIFIED_STATUSES.has(rawStatus) && rawName) {
+    return {
+      studentName: rawName,
+      studentNameStatus:
+        rawStatus === 'corrected' || rawStatus === 'corrected_lexicon' ? 'corrected' : 'confirmed',
+    };
+  }
+
+  if (rawStatus === 'not_in_site') {
+    return { studentNameStatus: 'not_in_site' };
+  }
+  if (rawStatus === 'unreadable_seat' || rawStatus === 'seat_unresolved') {
+    return { studentNameStatus: 'unreadable_seat' };
+  }
+  if (rawStatus === 'needs_review' || rawStatus) {
+    return { studentNameStatus: 'needs_review' };
+  }
+
+  return {};
+}
+
+async function loadStudentInfo(
+  seatNum: number,
+  shard: YearShard | null
+): Promise<{ studentName?: string; studentNameStatus?: StudentNameStatus }> {
+  if (!shard) return {};
   if (!cachedStudentMaps[shard]) {
     if (!studentLoadingPromises[shard]) {
       studentLoadingPromises[shard] = fetch(`/data/students/${shard}.json`, { cache: 'force-cache' })
         .then(async (res) => {
           if (!res.ok) return {};
-          const map = (await res.json()) as Record<string, string>;
+          const map = (await res.json()) as Record<string, StudentRecord | string>;
           cachedStudentMaps[shard] = map;
           return map;
         })
@@ -133,9 +177,9 @@ async function loadStudentName(seatNum: number, shard: YearShard | null): Promis
         });
     }
     const loaded = await studentLoadingPromises[shard];
-    return loaded?.[String(seatNum)];
+    return resolveStudentRecord(loaded?.[String(seatNum)]);
   }
-  return cachedStudentMaps[shard]?.[String(seatNum)];
+  return resolveStudentRecord(cachedStudentMaps[shard]?.[String(seatNum)]);
 }
 
 export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
@@ -149,7 +193,10 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
   const match = db.allocations.find(a => seatNum >= a.fromSeat && seatNum <= a.toSeat);
 
   if (match) {
-    const studentName = await loadStudentName(seatNum, shardForYearKey(match.yearKey));
+    const { studentName, studentNameStatus } = await loadStudentInfo(
+      seatNum,
+      shardForYearKey(match.yearKey)
+    );
     const exams = db.exams
       .filter(e => e.yearKey === match.yearKey && e.deptKeys.includes(match.deptKey))
       .sort((a, b) => {
@@ -160,6 +207,7 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
     return {
       seatNo: seatNum,
       studentName,
+      studentNameStatus,
       year: match.year,
       yearKey: match.yearKey,
       department: match.department,
@@ -179,7 +227,10 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
 
   const band = DEPT_BANDS.find(b => seatNum >= b.minSeat && seatNum <= b.maxSeat);
   if (band) {
-    const studentName = await loadStudentName(seatNum, shardForYearKey(band.yearKey));
+    const { studentName, studentNameStatus } = await loadStudentInfo(
+      seatNum,
+      shardForYearKey(band.yearKey)
+    );
     const backlogBlock = (db.backlogBlocks ?? []).find(
       b => b.yearKey === band.yearKey && b.departments.some(d => d.trim() === band.department.trim())
     );
@@ -197,6 +248,7 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
       return {
         seatNo: seatNum,
         studentName,
+        studentNameStatus,
         isGroupBacklog: true,
         sectionRangeLabel: `${backlogBlock.sectionFrom} – ${backlogBlock.sectionTo}`,
         year: band.year,
@@ -217,6 +269,5 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
     }
   }
 
-  const knownName = await loadStudentName(seatNum, shardForSeat(seatNum));
-  throw new SeatNotFoundError(seatNum, db.backlogBlocks ?? [], knownName);
+  throw new SeatNotFoundError(seatNum, db.backlogBlocks ?? []);
 }
