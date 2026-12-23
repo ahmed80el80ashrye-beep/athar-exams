@@ -156,8 +156,13 @@ function resolveStudentRecord(entry: StudentRecord | string | undefined): {
 async function loadStudentInfo(
   seatNum: number,
   shard: YearShard | null
-): Promise<{ studentName?: string; studentNameStatus?: StudentNameStatus }> {
-  if (!shard) return {};
+): Promise<{
+  studentName?: string;
+  studentNameStatus?: StudentNameStatus;
+  existsInFile: boolean;
+  loaded: boolean;
+}> {
+  if (!shard) return { existsInFile: false, loaded: false };
   if (!cachedStudentMaps[shard]) {
     if (!studentLoadingPromises[shard]) {
       studentLoadingPromises[shard] = fetch(`/data/students/${shard}.json`, { cache: 'force-cache' })
@@ -172,10 +177,21 @@ async function loadStudentInfo(
           return {};
         });
     }
-    const loaded = await studentLoadingPromises[shard];
-    return resolveStudentRecord(loaded?.[String(seatNum)]);
+    const loadedMap = await studentLoadingPromises[shard];
+    const hasLoaded = Boolean(cachedStudentMaps[shard]);
+    const entry = loadedMap?.[String(seatNum)];
+    return {
+      ...resolveStudentRecord(entry),
+      existsInFile: Boolean(entry),
+      loaded: hasLoaded,
+    };
   }
-  return resolveStudentRecord(cachedStudentMaps[shard]?.[String(seatNum)]);
+  const entry = cachedStudentMaps[shard]?.[String(seatNum)];
+  return {
+    ...resolveStudentRecord(entry),
+    existsInFile: Boolean(entry),
+    loaded: true,
+  };
 }
 
 export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
@@ -223,10 +239,13 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
 
   const band = DEPT_BANDS.find(b => seatNum >= b.minSeat && seatNum <= b.maxSeat);
   if (band) {
-    const { studentName, studentNameStatus } = await loadStudentInfo(
+    const { studentName, studentNameStatus, existsInFile, loaded } = await loadStudentInfo(
       seatNum,
       shardForYearKey(band.yearKey)
     );
+    if (loaded && !existsInFile) {
+      throw new Error('الرقم ده مش موجود في ملف الطلاب. راجع رقم جلوسك.');
+    }
     const backlogBlock = (db.backlogBlocks ?? []).find(
       b => b.yearKey === band.yearKey && b.departments.some(d => d.trim() === band.department.trim())
     );
@@ -251,7 +270,7 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
         yearKey: band.yearKey,
         department: band.department,
         deptKey: band.deptKey,
-        enrollmentStatus: 'باقي للإعادة / تخلفات / من الخارج',
+        enrollmentStatus: '',
         committeeNo,
         committeeLabel: backlogBlock.committeeRange,
         sectionNo: backlogBlock.sectionFrom,

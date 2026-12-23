@@ -120,13 +120,12 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               <div className="print-content-container max-w-3xl mx-auto px-4 sm:px-5 pt-6 pb-6 space-y-8">
         {/* Group Backlog Clarification Banner when seat is in collective backlog committee */}
         {result.isGroupBacklog && (
-          <aside className="print-backlog-aside p-4 sm:p-5 bg-[#F6FAF7] border border-[#B8D8C3] rounded-2xl space-y-1.5 print-break-inside-avoid">
-            <p className="text-[14px] sm:text-[15px] font-extrabold text-[#0B6841] flex items-center gap-1.5">
-              <span>📌</span>
-              <span>تنبيه لطلبة الإعادة والتخلفات:</span>
+          <aside className="print-backlog-aside p-4 sm:p-5 bg-[#F6FAF7] border border-[#B8D8C3] rounded-2xl space-y-1 print-break-inside-avoid">
+            <p className="text-[14px] sm:text-[15px] font-extrabold text-[#0B6841]">
+              تنبيه لطلبة الإعادة والتخلفات
             </p>
             <p className="text-[13px] sm:text-[14px] text-[#2E453A] leading-relaxed">
-              الفرقة والشعبة والمواد محددة من نطاق رقم الجلوس، والجدول بالأسفل يعرض <strong>كافة مواد الشعبة</strong>؛ لو أنت معيد تمتحن فقط في <strong>المواد المقررة عليك</strong>، يُرجى مراجعة المواد المتبقية عليك في شؤون الطلاب.
+              الفرقة والشعبة والمواد محددة من نطاق رقم الجلوس. لو أنت معيد، راجع المواد اللي عليك في شؤون الطلاب.
             </p>
           </aside>
         )}
@@ -198,7 +197,11 @@ export const StudentResult: React.FC<StudentResultProps> = ({
           </div>
 
           {/* Structured Equal-Height Info Tiles */}
-          <dl className="print-meta-dl p-4 sm:p-6 grid grid-cols-2 gap-3 sm:gap-4 bg-white items-stretch">
+          <dl
+            className={`print-meta-dl p-4 sm:p-6 grid grid-cols-2 gap-3 sm:gap-4 bg-white items-stretch ${
+              result.isGroupBacklog ? 'print-meta-dl-backlog' : ''
+            }`}
+          >
             <div className="print-meta-tile bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between">
               <dt className="print-meta-dt text-[12px] sm:text-[13px] font-semibold text-[#5E7066] mb-1">
                 الفرقة الدراسية
@@ -217,16 +220,22 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               </dd>
             </div>
 
-            <div className="print-meta-tile bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between">
-              <dt className="print-meta-dt text-[12px] sm:text-[13px] font-semibold text-[#5E7066] mb-1">
-                حالة القيد
-              </dt>
-              <dd className="print-meta-dd font-extrabold text-[17px] sm:text-[19px] text-[#042013] leading-[1.45]">
-                {result.enrollmentStatus}
-              </dd>
-            </div>
+            {!result.isGroupBacklog && result.enrollmentStatus && (
+              <div className="print-meta-tile bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between">
+                <dt className="print-meta-dt text-[12px] sm:text-[13px] font-semibold text-[#5E7066] mb-1">
+                  حالة القيد
+                </dt>
+                <dd className="print-meta-dd font-extrabold text-[17px] sm:text-[19px] text-[#042013] leading-[1.45]">
+                  {result.enrollmentStatus}
+                </dd>
+              </div>
+            )}
 
-            <div className="print-meta-tile bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between">
+            <div
+              className={`print-meta-tile bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between ${
+                result.isGroupBacklog ? 'col-span-2' : ''
+              }`}
+            >
               <dt className="print-meta-dt text-[12px] sm:text-[13px] font-semibold text-[#5E7066] mb-1">
                 مكان اللجنة
               </dt>
@@ -257,13 +266,22 @@ export const StudentResult: React.FC<StudentResultProps> = ({
 
         {/* Theoretical Exams Schedule — Equal-Height Cards, Clean Unclipped Arabic Typography */}
         <section className="print-exams-section space-y-5">
-          <div className="print-keep-with-next flex items-center justify-between gap-3 px-1">
-            <h2 className="print-section-title text-[23px] sm:text-[27px] font-extrabold text-[#042013] leading-tight">
-              جدول الامتحانات النظرية
-            </h2>
-            <span className="print-section-count text-[14px] sm:text-[15px] font-extrabold text-[#033B22] bg-[#E7EFE7] border border-[#CFDCCF] px-3.5 py-1 rounded-full tabular-nums shrink-0">
-              {result.exams.length} مواد
-            </span>
+          <div className="print-keep-with-next flex flex-col gap-1 px-1">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="print-section-title text-[22px] sm:text-[26px] font-extrabold text-[#042013] leading-tight">
+                {result.isGroupBacklog
+                  ? `مواد ${result.year} ${result.department}`
+                  : 'جدول الامتحانات النظرية'}
+              </h2>
+              <span className="print-section-count text-[14px] sm:text-[15px] font-extrabold text-[#033B22] bg-[#E7EFE7] border border-[#CFDCCF] px-3.5 py-1 rounded-full tabular-nums shrink-0 whitespace-nowrap">
+                {result.isGroupBacklog ? 'مواد الشعبة' : `${result.exams.length} مواد`}
+              </span>
+            </div>
+            {result.isGroupBacklog && (
+              <p className="print-section-subtitle text-[13.5px] sm:text-[14.5px] font-semibold text-[#4A6054] leading-snug">
+                دي مواد الشعبة كلها، مش جدول شخصي ليك.
+              </p>
+            )}
           </div>
 
           <div

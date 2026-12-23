@@ -687,19 +687,39 @@
     page-break-after: avoid !important;
     padding-inline: 2px !important;
     display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1.5px !important;
   }
 
   .print-section-title {
-    font-size: 13.5pt !important;
+    font-size: 13pt !important;
     line-height: 1.15 !important;
   }
 
+  .print-section-subtitle {
+    font-size: 8.5pt !important;
+    line-height: 1.2 !important;
+    color: #3a5246 !important;
+    margin: 0 !important;
+  }
+
+  .print-meta-dl-backlog {
+    grid-template-columns: repeat(6, 1fr) !important;
+  }
+
+  .print-meta-dl-backlog > .print-meta-tile {
+    grid-column: span 2 / span 2 !important;
+  }
+
+  .print-meta-dl-backlog > .print-tile-highlight {
+    grid-column: span 3 / span 3 !important;
+  }
+
   .print-section-count {
-    font-size: 11pt !important;
+    font-size: 10.5pt !important;
     font-weight: 800 !important;
-    padding: 3px 14px !important;
+    padding: 2.5px 12px !important;
     background: linear-gradient(180deg, #ecf6ef 0%, #d8ebdd 100%) !important;
     color: #04361f !important;
     border: 1.4px solid #0b6841 !important;
@@ -888,11 +908,121 @@
     margin: 1px 0 0 !important;
   }
 
-  /* 7+ exam summary & logo tuning so 4 rows fit cleanly inside 1 A4 page */
-  .print-result-root:has(.exam-card:nth-child(7)) .print-header-inner {
-    padding: 3px 12px 4px !important;
+  /* Backlog block card (all counts, including 6 exams): compact so banner + cards + footer fit cleanly on 1 A4 page */
+  .print-result-root:has(.print-backlog-aside) {
+    min-height: 0 !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
   }
 
+  .print-result-root:has(.print-backlog-aside) .print-main-wrap {
+    flex: none !important;
+    gap: 4px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-content-container {
+    flex: none !important;
+    gap: 4.5px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-header-inner {
+    padding: 3px 12px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-logo-circle {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-institute-title {
+    font-size: 15.5pt !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-semester-text {
+    font-size: 9.5pt !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-backlog-aside {
+    padding: 4px 10px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-backlog-aside p {
+    font-size: 8.2pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-summary-banner {
+    padding: 4px 12px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-student-name-text {
+    font-size: 15.5pt !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-seat-value {
+    font-size: 19.5pt !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-meta-dl {
+    padding: 4px 7px !important;
+    gap: 4px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-meta-tile {
+    padding: 3px 7px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-meta-dd {
+    font-size: 10pt !important;
+    line-height: 1.18 !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-exams-section {
+    flex: none !important;
+    gap: 4px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-section-title {
+    font-size: 12pt !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-section-subtitle {
+    font-size: 8.2pt !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .exams-grid {
+    flex: none !important;
+    grid-auto-rows: auto !important;
+    font-size: 11.2pt !important;
+    gap: 4.5px 8px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .exam-card-body {
+    padding: 0.45em 0.8em !important;
+    gap: 0.25em !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-card-details {
+    flex: none !important;
+    padding-top: 0.24em !important;
+    gap: 0.2em !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-page-footer {
+    margin-top: 4px !important;
+    padding-top: 2px !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-footer-author {
+    font-size: 10.5pt !important;
+  }
+
+  .print-result-root:has(.print-backlog-aside) .print-footer-sub {
+    font-size: 8.2pt !important;
+  }
+
+  /* 7+ exam summary & logo tuning so 4 rows fit cleanly inside 1 A4 page */
   .print-result-root:has(.exam-card:nth-child(7)) .print-header-inner {
     padding: 2.5px 12px 3px !important;
   }
@@ -1013,20 +1143,19 @@
   }
 
   .print-result-root:has(.print-backlog-aside):has(.exam-card:nth-child(7)) .exams-grid {
-    font-size: 10.1pt !important;
+    font-size: 9.8pt !important;
     gap: 3px 8px !important;
   }
 
   .print-result-root:has(.print-backlog-aside):has(.exam-card:nth-child(7)) .exam-card-body {
-    padding: 0.36em 0.82em !important;
-    gap: 0.18em !important;
+    padding: 0.34em 0.8em !important;
+    gap: 0.16em !important;
   }
 
   .print-result-root:has(.print-backlog-aside):has(.exam-card:nth-child(7)) .print-card-details {
-    flex: 1 !important;
-    justify-content: space-evenly !important;
-    padding-top: 0.18em !important;
-    gap: 0.14em !important;
+    flex: none !important;
+    padding-top: 0.16em !important;
+    gap: 0.12em !important;
   }
 
   /* Extreme overflow fallback (11+ cards): repeat header at top of page 2 via CSS table pagination */
