@@ -159,14 +159,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 <AlertCircle className="w-5 h-5 text-[#A57D24] shrink-0 mt-0.5" />
                 <div className="space-y-1.5">
                   <p className="text-[14px] font-extrabold text-[#082D1E]">
-                    رقم الجلوس{' '}
+                    الرقم{' '}
                     <span className="font-mono-num text-[#96701E]">
                       ({notFoundInfo.seatNo})
                     </span>{' '}
-                    مش ضمن أرقام المعهد المنشورة
+                    مش موجود في جداول المعهد
                   </p>
                   <p className="text-[13.5px] text-[#3F5349] leading-relaxed">
-                    الرقم ده مش ضمن أرقام المعهد المنشورة. راجع رقم الجلوس أو اسأل شؤون الطلاب.
+                    ممكن يكون مكتوب غلط. راجع رقم الجلوس في كارنيه الامتحان أو في الكشف، ولو الرقم صح فعلاً يبقى مش من الأرقام اللي المعهد نشرها، وأقرب حد يساعدك هو شؤون الطلاب.
                   </p>
                 </div>
               </div>

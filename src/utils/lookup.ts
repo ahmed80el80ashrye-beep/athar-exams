@@ -18,7 +18,7 @@ export class SeatNotFoundError extends Error {
   studentName?: string;
 
   constructor(seatNo: number, backlogBlocks: BacklogBlock[], studentName?: string) {
-    super(`رقم الجلوس (${seatNo}) مش ضمن أرقام المعهد المنشورة.`);
+    super(`الرقم (${seatNo}) مش موجود في جداول المعهد.`);
     this.name = 'SeatNotFoundError';
     this.seatNo = seatNo;
     this.backlogBlocks = backlogBlocks;
