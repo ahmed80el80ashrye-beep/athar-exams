@@ -54,9 +54,17 @@ export const StudentResult: React.FC<StudentResultProps> = ({
 
   const sectionText = result.sectionRangeLabel ?? String(result.sectionNo);
 
+  const isBlockedReviewName =
+    result.studentNameStatus === 'needs_review' ||
+    result.studentNameStatus === 'unresolved' ||
+    result.studentNameStatus === 'seat_unresolved' ||
+    result.studentNameStatus === 'unreadable_seat' ||
+    result.studentNameStatus === 'not_in_site';
+
   return (
     <div className="w-full">
-      {/* Clean Bright Luminous Header with Deep 3D Animated Background */}
+      <div className="w-full no-print">
+        {/* Clean Bright Luminous Header with Deep 3D Animated Background */}
       <header className="relative overflow-hidden athar-header-bright text-[#082D1E] border-b-[3px] border-[#C89F3F]/75 print:bg-white print:text-[#082D1E] print:border-b-2 print:border-[#C89F3F]">
         <div aria-hidden="true" className="athar-3d-stage no-print">
           <div className="athar-3d-grid-plane-header" />
@@ -329,6 +337,153 @@ export const StudentResult: React.FC<StudentResultProps> = ({
           </p>
         </aside>
       </div>
+      </div>
+
+      {/* Dedicated Single-Page A4 Print Sheet — Strictly visible in @media print */}
+      <section className="print-only-sheet" dir="rtl" aria-hidden="true">
+        <div className="print-sheet-body">
+          {/* Unified Compact Top Block */}
+          <div className="print-hero-box">
+            <div className="print-hero-banner">
+              <div className="print-institute-brand">
+                <div className="print-logo-img">
+                  <img
+                    src="/assets/aistudio/LargeTile.scale-400_4deaf98a.png"
+                    alt="شعار أثر"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div>
+                  <h1 className="print-institute-name">
+                    المعهد العالي للتعاون الزراعي بشبرا الخيمة
+                  </h1>
+                  <p className="print-semester-line">
+                    {result.semester} ·{' '}
+                    <span dir="ltr" className="inline-block tabular-nums font-bold">
+                      {result.academicYear}
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="print-seat-box">
+                <p className="print-meta-label">رقم الجلوس</p>
+                <p className="print-seat-num">{result.seatNo}</p>
+              </div>
+            </div>
+
+            {result.studentName ? (
+              <div className="print-name-bar">
+                <span className="print-meta-label">اسم الطالب:</span>
+                <span className="print-student-name">{result.studentName}</span>
+              </div>
+            ) : isBlockedReviewName ? (
+              <div className="print-name-bar">
+                <span className="print-meta-label">اسم الطالب:</span>
+                <span className="print-review-note">الاسم قيد المراجعة، راجع شؤون الطلاب</span>
+              </div>
+            ) : null}
+
+            <div className="print-meta-grid">
+              <div className="print-meta-cell">
+                <p className="print-meta-label">الفرقة الدراسية</p>
+                <p className="print-meta-value">{result.year}</p>
+              </div>
+              <div className="print-meta-cell">
+                <p className="print-meta-label">الشعبة</p>
+                <p className="print-meta-value">{result.department}</p>
+              </div>
+              <div className="print-meta-cell">
+                <p className="print-meta-label">حالة القيد</p>
+                <p className="print-meta-value">{result.enrollmentStatus}</p>
+              </div>
+              <div className="print-meta-cell print-meta-cell-tint">
+                <p className="print-meta-label">رقم اللجنة</p>
+                <p className="print-meta-value">{result.committeeLabel}</p>
+              </div>
+              <div className="print-meta-cell print-meta-cell-tint">
+                <p className="print-meta-label">
+                  {result.sectionRangeLabel ? 'الأقسام' : 'رقم القسم'}
+                </p>
+                <p className="print-meta-value tabular-nums">{sectionText}</p>
+              </div>
+              <div className="print-meta-cell print-meta-cell-tint">
+                <p className="print-meta-label">مكان اللجنة</p>
+                <p className="print-meta-value">{locationLabel}</p>
+              </div>
+            </div>
+          </div>
+
+          {result.isGroupBacklog && (
+            <div className="print-backlog-note">
+              <strong>تنبيه:</strong> رقم الجلوس ({result.seatNo}) غير مدرج فردياً في خريطة اللجان،
+              ويتجمع طلاب الباقون للإعادة والتخلفات ومن الخارج أول فرصة في ({locationLabel} ·{' '}
+              {result.periodLabel}).
+            </div>
+          )}
+
+          {/* Real 7-Column Exams Table */}
+          <div>
+            <div className="print-table-heading">
+              <h2>جدول الامتحانات النظرية</h2>
+              <span className="print-table-count">{result.exams.length} مواد</span>
+            </div>
+
+            <table className="print-exams-table" dir="rtl">
+              <colgroup>
+                <col style={{ width: '4%' }} />
+                <col style={{ width: '25%' }} />
+                <col style={{ width: '10%' }} />
+                <col style={{ width: '14%' }} />
+                <col style={{ width: '18%' }} />
+                <col style={{ width: '9%' }} />
+                <col style={{ width: '20%' }} />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th style={{ textAlign: 'center' }}>م</th>
+                  <th>المادة</th>
+                  <th>اليوم</th>
+                  <th>التاريخ</th>
+                  <th>الوقت</th>
+                  <th>اللجنة</th>
+                  <th>مكان اللجنة</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.exams.map((exam, idx) => (
+                  <tr key={`print-${exam.id}`}>
+                    <td className="print-col-idx">{idx + 1}</td>
+                    <td>
+                      <div className="print-course-name">{exam.courseName}</div>
+                      {exam.periodOverrideNote && !result.isGroupBacklog && (
+                        <div className="print-course-note">{exam.periodOverrideNote}</div>
+                      )}
+                    </td>
+                    <td className="print-table-meta">{exam.day}</td>
+                    <td className="print-table-meta print-nowrap">
+                      <span dir="ltr" className="inline-block">
+                        {exam.date}
+                      </span>
+                    </td>
+                    <td className="print-table-meta print-nowrap">
+                      {result.isGroupBacklog
+                        ? formatCompactTime(result.periodLabel)
+                        : formatCompactTime(exam.timeLabel)}
+                    </td>
+                    <td className="print-table-meta">{result.committeeLabel}</td>
+                    <td className="print-table-meta">{locationLabel}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer className="print-sheet-footer">
+          <span>منصة أثر التعليمية · hiac-exams.vercel.app</span>
+        </footer>
+      </section>
     </div>
   );
 };
