@@ -121,14 +121,14 @@ export const StudentResult: React.FC<StudentResultProps> = ({
 
         {/* Elevated 3D Student Summary Card */}
         <section className="card-3d-surface rounded-[28px] print:rounded-2xl overflow-hidden print-break-inside-avoid">
-          {/* Mint-Tinted Seat Number & Matched Primary Actions */}
+          {/* Mint-Tinted Seat Number & Bold Student Name */}
           <div className="bg-gradient-to-b from-[#EFF4EF] to-[#E7EFE7] px-5 py-5 sm:px-8 sm:py-6 print:px-4 print:py-2.5 print:bg-[#F5F8F4] border-b-2 border-[#C9A452]/45 flex flex-col gap-4 print:gap-1.5">
             {result.studentName && (
-              <div className="text-center sm:text-right print:text-right pb-3.5 print:pb-1.5 border-b border-[#C9A452]/30">
-                <p className="text-[11.5px] sm:text-xs print:text-[12.5px] font-bold text-[#5E7066] mb-0.5">
+              <div className="text-center sm:text-right print:text-right pb-3.5 print:pb-1.5 border-b border-[#C9A452]/35">
+                <p className="text-[12px] sm:text-[13px] print:text-[12.5px] font-bold text-[#5E7066] mb-1 print:mb-0.5">
                   اسم الطالب
                 </p>
-                <p className="text-[20px] sm:text-[23px] print:text-[16px] font-extrabold text-[#042013] leading-snug">
+                <p className="text-[20px] sm:text-[24px] print:text-[16.5px] font-extrabold text-[#042013] leading-[1.45]">
                   {result.studentName}
                 </p>
               </div>
@@ -176,65 +176,65 @@ export const StudentResult: React.FC<StudentResultProps> = ({
             </div>
           </div>
 
-          {/* Structured Recessed 2-Column Info Tiles */}
-          <dl className="p-4 sm:p-6 print:p-2.5 grid grid-cols-2 print:grid-cols-3 gap-3 sm:gap-4 print:gap-2 bg-white">
-            <div className="bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2">
+          {/* Structured Equal-Height Info Tiles */}
+          <dl className="p-4 sm:p-6 print:p-2.5 grid grid-cols-2 print:grid-cols-3 gap-3 sm:gap-4 print:gap-2 bg-white items-stretch">
+            <div className="bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2 flex flex-col justify-between">
               <dt className="text-[12px] sm:text-[13px] print:text-[13px] font-semibold text-[#5E7066] mb-1 print:mb-0.5">
                 الفرقة الدراسية
               </dt>
-              <dd className="font-extrabold text-[17px] sm:text-[19px] print:text-[14px] text-[#042013] leading-snug">
+              <dd className="font-extrabold text-[17px] sm:text-[19px] print:text-[14px] text-[#042013] leading-[1.45]">
                 {result.year}
               </dd>
             </div>
 
-            <div className="bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2">
+            <div className="bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2 flex flex-col justify-between">
               <dt className="text-[12px] sm:text-[13px] print:text-[13px] font-semibold text-[#5E7066] mb-1 print:mb-0.5">
                 الشعبة
               </dt>
-              <dd className="font-extrabold text-[17px] sm:text-[19px] print:text-[14px] text-[#042013] leading-snug">
+              <dd className="font-extrabold text-[17px] sm:text-[19px] print:text-[14px] text-[#042013] leading-[1.45]">
                 {result.department}
               </dd>
             </div>
 
-            <div className="bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2">
+            <div className="bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2 flex flex-col justify-between">
               <dt className="text-[12px] sm:text-[13px] print:text-[13px] font-semibold text-[#5E7066] mb-1 print:mb-0.5">
                 حالة القيد
               </dt>
-              <dd className="font-extrabold text-[17px] sm:text-[19px] print:text-[13.5px] text-[#042013] leading-snug">
+              <dd className="font-extrabold text-[17px] sm:text-[19px] print:text-[13.5px] text-[#042013] leading-[1.45]">
                 {result.enrollmentStatus}
               </dd>
             </div>
 
-            <div className="bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2">
+            <div className="bg-[#F5F8F4] border border-[#E1E8DF] rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2 flex flex-col justify-between">
               <dt className="text-[12px] sm:text-[13px] print:text-[13px] font-semibold text-[#5E7066] mb-1 print:mb-0.5">
                 مكان اللجنة
               </dt>
-              <dd className="font-extrabold text-[16px] sm:text-[18px] print:text-[13px] text-[#042013] leading-snug">
+              <dd className="font-extrabold text-[16px] sm:text-[18px] print:text-[13.5px] text-[#042013] leading-[1.45]">
                 {result.location}
               </dd>
             </div>
 
-            <div className="print-tile-highlight bg-gradient-to-b from-[#0E7A4D] to-[#0A5A39] border-t-2 border-[#E5C66B]/80 rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2 text-white shadow-[0_10px_24px_-12px_rgba(11,104,65,0.45)]">
+            <div className="print-tile-highlight bg-gradient-to-b from-[#0E7A4D] to-[#0A5A39] border-t-2 border-[#E5C66B]/80 rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2 text-white shadow-[0_10px_24px_-12px_rgba(11,104,65,0.45)] flex flex-col justify-between">
               <dt className="text-[12px] sm:text-[13px] print:text-[13px] font-semibold text-[#F6E1A1] mb-1 print:mb-0.5">
                 رقم اللجنة
               </dt>
-              <dd className="font-extrabold text-[19px] sm:text-[21px] print:text-[14.5px] text-white tabular-nums leading-snug">
+              <dd className="font-extrabold text-[19px] sm:text-[21px] print:text-[15px] text-white tabular-nums leading-[1.45]">
                 {result.committeeLabel}
               </dd>
             </div>
 
-            <div className="print-tile-highlight bg-gradient-to-b from-[#0E7A4D] to-[#0A5A39] border-t-2 border-[#E5C66B]/80 rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2 text-white shadow-[0_10px_24px_-12px_rgba(11,104,65,0.45)]">
+            <div className="print-tile-highlight bg-gradient-to-b from-[#0E7A4D] to-[#0A5A39] border-t-2 border-[#E5C66B]/80 rounded-2xl print:rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 print:px-3 print:py-2 text-white shadow-[0_10px_24px_-12px_rgba(11,104,65,0.45)] flex flex-col justify-between">
               <dt className="text-[12px] sm:text-[13px] print:text-[13px] font-semibold text-[#F6E1A1] mb-1 print:mb-0.5">
                 {result.sectionRangeLabel ? 'الأقسام' : 'رقم القسم'}
               </dt>
-              <dd className="font-mono-num font-extrabold text-[20px] sm:text-[22px] print:text-[14.5px] text-white leading-snug">
+              <dd className="font-mono-num font-extrabold text-[20px] sm:text-[22px] print:text-[15px] text-white leading-[1.45]">
                 {sectionText}
               </dd>
             </div>
           </dl>
         </section>
 
-        {/* Theoretical Exams Schedule — Attached cleanly to cards in PDF */}
+        {/* Theoretical Exams Schedule — Equal-Height Cards, Clean Unclipped Arabic Typography */}
         <section className="space-y-5 print:space-y-2">
           <div className="print-keep-with-next flex items-center justify-between gap-3 px-1">
             <h2 className="text-[23px] sm:text-[27px] print:text-[17px] font-extrabold text-[#042013] leading-tight">
@@ -245,30 +245,30 @@ export const StudentResult: React.FC<StudentResultProps> = ({
             </span>
           </div>
 
-          <div className="exams-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 print:grid-cols-2 print:gap-[6px]">
+          <div className="exams-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 print:grid-cols-2 print:gap-[6px] items-stretch">
             {result.exams.map((exam, idx) => (
               <article
                 key={exam.id}
-                className="exam-card card-3d-exam rounded-[24px] print:rounded-xl overflow-hidden flex flex-col print-break-inside-avoid"
+                className="exam-card h-full card-3d-exam rounded-[24px] print:rounded-xl overflow-hidden flex flex-col print-break-inside-avoid"
               >
                 {/* Crisp subtle gold-emerald top accent line */}
                 <div className="print-accent-bar h-[4px] print:h-[3px] w-full bg-gradient-to-l from-[#0B6841] via-[#D8B252] to-[#148F5C]" />
 
-                <div className="exam-card-body p-5 sm:p-6 print:p-2 flex flex-col gap-4 print:gap-1.5">
-                  {/* Level 1: Course Name + Number Badge */}
-                  <div className="flex items-center justify-between gap-3 print:gap-2">
-                    <h3 className="font-extrabold text-[21px] sm:text-[23px] print:text-[14.5px] text-[#042013] leading-snug min-w-0">
+                <div className="exam-card-body flex-1 p-5 sm:p-6 print:p-2 flex flex-col gap-3.5 print:gap-1.5">
+                  {/* Level 1: Uniform Aligned Header Row (no overflow clipping on Arabic dots) */}
+                  <div className="flex items-center justify-between gap-3 print:gap-2 min-h-[54px] sm:min-h-[60px] print:min-h-[38px]">
+                    <h3 className="font-extrabold text-[20px] sm:text-[22px] print:text-[15px] text-[#042013] leading-[1.4] min-w-0">
                       {exam.courseName}
                     </h3>
 
-                    <span className="badge-3d-emerald w-11 h-11 print:w-7 print:h-7 rounded-full text-white font-mono-num font-extrabold text-[18px] print:text-[13px] flex items-center justify-center shrink-0">
+                    <span className="badge-3d-emerald w-10 h-10 sm:w-11 sm:h-11 print:w-7 print:h-7 rounded-full text-white font-mono-num font-extrabold text-[17px] sm:text-[18px] print:text-[13px] flex items-center justify-center shrink-0">
                       {idx + 1}
                     </span>
                   </div>
 
                   {/* Level 2 → 3 → 4: Progressive Details Hierarchy */}
-                  <div className="space-y-3 print:space-y-1 pt-3 print:pt-1.5 border-t border-[#E6ECE5]">
-                    <p className="flex items-center gap-3 print:gap-1.5 text-[17px] sm:text-[18px] print:text-[13.5px] font-bold text-[#042013] tabular-nums">
+                  <div className="space-y-2.5 print:space-y-1 pt-3 print:pt-1.5 border-t border-[#E6ECE5] flex-1">
+                    <p className="flex items-center gap-2.5 print:gap-1.5 text-[16.5px] sm:text-[18px] print:text-[13.5px] font-bold text-[#042013] tabular-nums leading-[1.45]">
                       <Calendar className="w-5 h-5 print:w-3.5 print:h-3.5 text-[#C9A452] shrink-0 stroke-[2.2]" />
                       <span>
                         {exam.day}،{' '}
@@ -278,7 +278,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                       </span>
                     </p>
 
-                    <p className="flex items-center gap-3 print:gap-1.5 text-[16px] sm:text-[17px] print:text-[13.5px] font-bold text-[#114A31] tabular-nums">
+                    <p className="flex items-center gap-2.5 print:gap-1.5 text-[16px] sm:text-[17px] print:text-[13.5px] font-bold text-[#114A31] tabular-nums leading-[1.45]">
                       <Clock className="w-5 h-5 print:w-3.5 print:h-3.5 text-[#C9A452] shrink-0 stroke-[2.2]" />
                       <span>
                         {result.isGroupBacklog
@@ -287,7 +287,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                       </span>
                     </p>
 
-                    <p className="flex items-start gap-3 print:gap-1.5 text-[15px] sm:text-[16px] print:text-[13px] font-semibold text-[#2E4037] leading-snug">
+                    <p className="flex items-start gap-2.5 print:gap-1.5 text-[15px] sm:text-[16px] print:text-[13px] font-semibold text-[#2E4037] leading-[1.45]">
                       <MapPin className="w-5 h-5 print:w-3.5 print:h-3.5 text-[#C9A452] shrink-0 mt-0.5 stroke-[2.2]" />
                       <span>
                         {result.location.includes('لجنة')
@@ -298,7 +298,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                   </div>
 
                   {exam.periodOverrideNote && !result.isGroupBacklog && (
-                    <p className="text-[13px] print:text-[13px] font-semibold text-[#7D5714] bg-[#FFF9ED] border border-[#E6D2A2] rounded-xl print:rounded-lg px-3.5 py-2.5 print:px-2 print:py-1 leading-snug">
+                    <p className="text-[13px] print:text-[12.5px] font-semibold text-[#7D5714] bg-[#FFF9ED] border border-[#E6D2A2] rounded-xl print:rounded-lg px-3.5 py-2.5 print:px-2 print:py-1 leading-snug mt-auto">
                       {exam.periodOverrideNote}
                     </p>
                   )}

@@ -114,8 +114,10 @@ async function loadDataset(): Promise<ScheduleDataset> {
   return loadingPromise;
 }
 
+const ENABLE_STUDENT_NAMES = false;
+
 async function loadStudentName(seatNum: number, shard: YearShard | null): Promise<string | undefined> {
-  if (!shard) return undefined;
+  if (!ENABLE_STUDENT_NAMES || !shard) return undefined;
   if (!cachedStudentMaps[shard]) {
     if (!studentLoadingPromises[shard]) {
       studentLoadingPromises[shard] = fetch(`/data/students/${shard}.json`, { cache: 'force-cache' })
