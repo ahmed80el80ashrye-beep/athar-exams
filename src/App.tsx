@@ -11,6 +11,7 @@ export default function App() {
   const [notFoundInfo, setNotFoundInfo] = useState<{
     seatNo: number;
     backlogBlocks: BacklogBlock[];
+    studentName?: string;
   } | null>(null);
 
   const handleSearch = useCallback(async (seatNo: string) => {
@@ -28,6 +29,7 @@ export default function App() {
         setNotFoundInfo({
           seatNo: err.seatNo,
           backlogBlocks: err.backlogBlocks,
+          studentName: err.studentName,
         });
       } else {
         setError(err instanceof Error ? err.message : 'لم يتم العثور على بيانات لرقم الجلوس.');

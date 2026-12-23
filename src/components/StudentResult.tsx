@@ -34,7 +34,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
       try {
         await navigator.share({
           title: `جدول رقم جلوس ${result.seatNo}`,
-          text: `${result.year} · ${result.department} · ${result.committeeLabel} (${result.location})`,
+          text: `${result.studentName ? `${result.studentName} · ` : ''}${result.year} · ${result.department} · ${result.committeeLabel} (${result.location})`,
           url: shareUrl,
         });
         return;
@@ -106,13 +106,24 @@ export const StudentResult: React.FC<StudentResultProps> = ({
         {/* Elevated 3D Student Summary Card */}
         <section className="card-3d-surface rounded-[28px] print:rounded-2xl overflow-hidden print-break-inside-avoid">
           {/* Mint-Tinted Seat Number & Matched Primary Actions */}
-          <div className="bg-gradient-to-b from-[#EFF4EF] to-[#E7EFE7] px-5 py-6 sm:px-8 sm:py-7 print:px-5 print:py-3.5 print:bg-[#F5F8F4] border-b-2 border-[#C9A452]/45 flex flex-col gap-5 print:gap-0">
+          <div className="bg-gradient-to-b from-[#EFF4EF] to-[#E7EFE7] px-5 py-5 sm:px-8 sm:py-6 print:px-5 print:py-3 print:bg-[#F5F8F4] border-b-2 border-[#C9A452]/45 flex flex-col gap-4 print:gap-2">
+            {result.studentName && (
+              <div className="text-center sm:text-right print:text-right pb-3.5 print:pb-2 border-b border-[#C9A452]/30">
+                <p className="text-[11.5px] sm:text-xs print:text-[10.5px] font-bold text-[#5E7066] mb-0.5">
+                  اسم الطالب
+                </p>
+                <p className="text-[20px] sm:text-[23px] print:text-[16px] font-extrabold text-[#042013] leading-snug">
+                  {result.studentName}
+                </p>
+              </div>
+            )}
+
             <div className="text-center sm:flex sm:items-baseline sm:justify-between sm:text-right print:flex print:items-baseline print:justify-between print:text-right gap-4">
               <div>
                 <p className="text-sm print:text-xs font-bold text-[#516359] mb-1 print:mb-0.5">
                   رقم الجلوس
                 </p>
-                <p className="font-mono-num text-[48px] sm:text-[54px] print:text-[34px] leading-none font-extrabold text-[#033B22] tracking-tight">
+                <p className="font-mono-num text-[46px] sm:text-[52px] print:text-[32px] leading-none font-extrabold text-[#033B22] tracking-tight">
                   {result.seatNo}
                 </p>
               </div>

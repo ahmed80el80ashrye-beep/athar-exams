@@ -15,17 +15,38 @@ interface ScheduleDataset {
 export class SeatNotFoundError extends Error {
   seatNo: number;
   backlogBlocks: BacklogBlock[];
+  studentName?: string;
 
-  constructor(seatNo: number, backlogBlocks: BacklogBlock[]) {
+  constructor(seatNo: number, backlogBlocks: BacklogBlock[], studentName?: string) {
     super(`رقم الجلوس (${seatNo}) غير مدرج في الجداول الرقمية المسجلة حالياً.`);
     this.name = 'SeatNotFoundError';
     this.seatNo = seatNo;
     this.backlogBlocks = backlogBlocks;
+    this.studentName = studentName;
   }
 }
 
+type YearShard = 'y1' | 'y2' | 'y3' | 'y4';
+
 let cachedDataset: ScheduleDataset | null = null;
 let loadingPromise: Promise<ScheduleDataset> | null = null;
+const cachedStudentMaps: Partial<Record<YearShard, Record<string, string>>> = {};
+const studentLoadingPromises: Partial<Record<YearShard, Promise<Record<string, string>>>> = {};
+
+function shardForYearKey(yearKey: string): YearShard {
+  if (yearKey === 'year1') return 'y1';
+  if (yearKey === 'year2') return 'y2';
+  if (yearKey === 'year3') return 'y3';
+  return 'y4';
+}
+
+function shardForSeat(seatNum: number): YearShard | null {
+  if (seatNum >= 32001 && seatNum <= 45000) return 'y1';
+  if (seatNum >= 24001 && seatNum <= 32000) return 'y2';
+  if (seatNum >= 14001 && seatNum <= 24000) return 'y3';
+  if (seatNum >= 1 && seatNum <= 14000) return 'y4';
+  return null;
+}
 
 function normalizeDigits(input: string): string {
   const map: Record<string, string> = {
@@ -63,6 +84,28 @@ async function loadDataset(): Promise<ScheduleDataset> {
   return loadingPromise;
 }
 
+async function loadStudentName(seatNum: number, shard: YearShard | null): Promise<string | undefined> {
+  if (!shard) return undefined;
+  if (!cachedStudentMaps[shard]) {
+    if (!studentLoadingPromises[shard]) {
+      studentLoadingPromises[shard] = fetch(`/data/students/${shard}.json`, { cache: 'force-cache' })
+        .then(async (res) => {
+          if (!res.ok) return {};
+          const map = (await res.json()) as Record<string, string>;
+          cachedStudentMaps[shard] = map;
+          return map;
+        })
+        .catch(() => {
+          delete studentLoadingPromises[shard];
+          return {};
+        });
+    }
+    const loaded = await studentLoadingPromises[shard];
+    return loaded?.[String(seatNum)];
+  }
+  return cachedStudentMaps[shard]?.[String(seatNum)];
+}
+
 export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
   const normalized = normalizeDigits(rawSeatNo);
   if (!/^\d+$/.test(normalized)) {
@@ -74,8 +117,11 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
   const match = db.allocations.find(a => seatNum >= a.fromSeat && seatNum <= a.toSeat);
 
   if (!match) {
-    throw new SeatNotFoundError(seatNum, db.backlogBlocks ?? []);
+    const knownName = await loadStudentName(seatNum, shardForSeat(seatNum));
+    throw new SeatNotFoundError(seatNum, db.backlogBlocks ?? [], knownName);
   }
+
+  const studentName = await loadStudentName(seatNum, shardForYearKey(match.yearKey));
 
   const exams = db.exams
     .filter(e => e.yearKey === match.yearKey && e.deptKeys.includes(match.deptKey))
@@ -86,6 +132,7 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
 
   return {
     seatNo: seatNum,
+    studentName,
     year: match.year,
     yearKey: match.yearKey,
     department: match.department,

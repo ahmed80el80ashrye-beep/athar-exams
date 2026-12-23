@@ -56,6 +56,7 @@ export interface ReviewNote {
 
 export interface LookupResult {
   seatNo: number;
+  studentName?: string;
   year: string;
   yearKey: YearKey;
   department: string;
