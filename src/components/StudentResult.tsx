@@ -156,8 +156,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               ) : result.studentNameStatus === 'needs_review' ||
                 result.studentNameStatus === 'unresolved' ||
                 result.studentNameStatus === 'seat_unresolved' ||
-                result.studentNameStatus === 'unreadable_seat' ||
-                result.studentNameStatus === 'not_in_site' ? (
+                result.studentNameStatus === 'unreadable_seat' ? (
                 <div className="print-student-name-wrap">
                   <p className="hidden print:block print-seat-label print-student-label">
                     اسم الطالب
@@ -166,7 +165,16 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                     الاسم قيد المراجعة، راجع شؤون الطلاب
                   </p>
                 </div>
-              ) : null}
+              ) : (
+                <div className="print-student-name-wrap">
+                  <p className="hidden print:block print-seat-label print-student-label">
+                    اسم الطالب
+                  </p>
+                  <p className="print-student-review-text mt-2.5 text-[13px] sm:text-[13.5px] font-semibold text-[#7A6329] leading-relaxed">
+                    الاسم غير متوفر في كشف الطلاب — راجع شؤون الطلاب.
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="flex flex-col gap-3 no-print">
@@ -258,7 +266,18 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                 {result.sectionRangeLabel ? 'الأقسام' : 'رقم القسم'}
               </dt>
               <dd className="print-meta-dd font-mono-num font-extrabold text-[18px] sm:text-[20px] text-white leading-[1.45] whitespace-nowrap">
-                {result.sectionRangeLabel ? `(${sectionText})` : `قسم (${sectionText})`}
+                {result.sectionRangeLabel ? (
+                  <span dir="ltr" className="inline-block">
+                    ({sectionText})
+                  </span>
+                ) : (
+                  <>
+                    قسم{' '}
+                    <span dir="ltr" className="inline-block">
+                      ({sectionText})
+                    </span>
+                  </>
+                )}
               </dd>
             </div>
           </dl>

@@ -205,7 +205,7 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
   const match = db.allocations.find(a => seatNum >= a.fromSeat && seatNum <= a.toSeat);
 
   if (match) {
-    const { studentName, studentNameStatus } = await loadStudentInfo(
+    const { studentName, studentNameStatus, existsInFile } = await loadStudentInfo(
       seatNum,
       shardForYearKey(match.yearKey)
     );
@@ -219,7 +219,7 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
     return {
       seatNo: seatNum,
       studentName,
-      studentNameStatus,
+      studentNameStatus: existsInFile ? studentNameStatus : 'not_in_site',
       year: match.year,
       yearKey: match.yearKey,
       department: match.department,
@@ -239,13 +239,10 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
 
   const band = DEPT_BANDS.find(b => seatNum >= b.minSeat && seatNum <= b.maxSeat);
   if (band) {
-    const { studentName, studentNameStatus, existsInFile, loaded } = await loadStudentInfo(
+    const { studentName, studentNameStatus, existsInFile } = await loadStudentInfo(
       seatNum,
       shardForYearKey(band.yearKey)
     );
-    if (loaded && !existsInFile) {
-      throw new Error('الرقم ده مش موجود في ملف الطلاب. راجع رقم جلوسك.');
-    }
     const backlogBlock = (db.backlogBlocks ?? []).find(
       b => b.yearKey === band.yearKey && b.departments.some(d => d.trim() === band.department.trim())
     );
@@ -263,7 +260,7 @@ export async function lookupSeat(rawSeatNo: string): Promise<LookupResult> {
       return {
         seatNo: seatNum,
         studentName,
-        studentNameStatus,
+        studentNameStatus: existsInFile ? studentNameStatus : 'not_in_site',
         isGroupBacklog: true,
         sectionRangeLabel: `${backlogBlock.sectionFrom} – ${backlogBlock.sectionTo}`,
         year: band.year,
