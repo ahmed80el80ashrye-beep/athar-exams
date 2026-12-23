@@ -611,16 +611,7 @@ export function formatStudentName(rawName: string | undefined): string | undefin
   }
 
   // Group logical compound names (عبد ...، أبو ...، ... الله، ... الدين، سيد أحمد)
+  // and keep consecutive repeated names (e.g. "محمد محمد") intact
   const units = groupCompoundUnits(normalizedTokens);
-
-  // Remove consecutive duplicate logical name units (e.g. "محمد محمد" -> "محمد")
-  // without truncating any part of the full name
-  const dedupedUnits: string[] = [];
-  for (const unit of units) {
-    if (dedupedUnits.length === 0 || dedupedUnits[dedupedUnits.length - 1] !== unit) {
-      dedupedUnits.push(unit);
-    }
-  }
-
-  return dedupedUnits.join(' ');
+  return units.slice(0, 4).join(' ');
 }
