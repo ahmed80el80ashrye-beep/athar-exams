@@ -246,7 +246,10 @@ export const StudentResult: React.FC<StudentResultProps> = ({
             </span>
           </div>
 
-          <div className="exams-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+          <div
+            className="exams-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch"
+            data-exam-rows={Math.max(1, Math.ceil(result.exams.length / 2))}
+          >
             {result.exams.map((exam, idx) => (
               <article
                 key={exam.id}
@@ -332,9 +335,20 @@ export const StudentResult: React.FC<StudentResultProps> = ({
       </div>
       </div>
 
-      {/* Compact Print-Only Bottom Footer */}
+      {/* Compact Print-Only Bottom Footer matching Search Screen Attribution */}
       <footer className="hidden print:block print-page-footer">
-        <span>إعداد م. أحمد السيد العشري · منصة أثر التعليمية · hiac-exams.vercel.app</span>
+        <div className="print-footer-kicker-row">
+          <div className="print-footer-line print-footer-line-right" />
+          <span className="print-footer-kicker">تنفيذ وتطوير</span>
+          <div className="print-footer-line print-footer-line-left" />
+        </div>
+        <p className="print-footer-author">م. أحمد السيد العشري</p>
+        <p className="print-footer-sub">
+          مؤسس منصة أثر التعليمية ·{' '}
+          <span dir="ltr" className="inline-block font-mono-num">
+            hiac-exams.vercel.app
+          </span>
+        </p>
       </footer>
     </div>
   );
