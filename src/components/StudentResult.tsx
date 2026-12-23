@@ -334,7 +334,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
 
       {/* Compact Print-Only Bottom Footer */}
       <footer className="hidden print:block print-page-footer">
-        <span>منصة أثر التعليمية · hiac-exams.vercel.app</span>
+        <span>إعداد م. أحمد السيد العشري · منصة أثر التعليمية · hiac-exams.vercel.app</span>
       </footer>
     </div>
   );

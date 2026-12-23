@@ -427,7 +427,7 @@
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
-    min-height: 272mm !important;
+    min-height: 268mm !important;
     width: 100% !important;
     box-sizing: border-box !important;
     -webkit-print-color-adjust: exact !important;
@@ -639,9 +639,10 @@
     flex: 1 !important;
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    grid-auto-rows: 1fr !important;
-    gap: 5px 9px !important;
+    grid-auto-rows: max-content !important;
+    gap: 5px 10px !important;
     align-items: stretch !important;
+    align-content: space-evenly !important;
   }
 
   .exam-card {
@@ -663,11 +664,13 @@
   }
 
   .exam-card-body {
-    padding: 5px 9px !important;
-    gap: 3px !important;
+    flex: 1 !important;
+    padding: 5.5px 10px !important;
+    gap: 4px !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
   }
 
   .print-card-header {
@@ -692,11 +695,12 @@
   }
 
   .print-card-details {
-    padding-top: 3px !important;
+    flex: none !important;
+    padding-top: 4px !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
-    gap: 2px !important;
+    justify-content: flex-start !important;
+    gap: 2.5px !important;
   }
 
   .print-card-details > * + * {
@@ -705,7 +709,7 @@
 
   .print-card-detail-row {
     font-size: 9pt !important;
-    line-height: 1.22 !important;
+    line-height: 1.24 !important;
     gap: 5px !important;
   }
 
@@ -715,15 +719,16 @@
   }
 
   .print-override-note {
+    margin-top: 3px !important;
     font-size: 7.5pt !important;
-    padding: 2px 6px !important;
+    padding: 2.5px 6px !important;
     border-radius: 6px !important;
-    line-height: 1.2 !important;
+    line-height: 1.22 !important;
   }
 
   .print-page-footer {
     display: block !important;
-    margin-top: 5px !important;
+    margin-top: 4px !important;
     padding-top: 4px !important;
     border-top: 1px solid #c5d8cb !important;
     text-align: center !important;
