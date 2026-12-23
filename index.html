@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/assets/aistudio/LargeTile.scale-400_4deaf98a.png" />
+    <link rel="manifest" href="/manifest.webmanifest">
     <title>أثر | نظام الاستعلام عن جداول الامتحانات</title>
     <meta name="description" content="أدخل رقم جلوسك لمعرفة شعبتك وموادك ومواعيد امتحاناتك ورقم اللجنة ومكانها — المعهد العالي للتعاون الزراعي بشبرا الخيمة 2026/2027." />
     <meta property="og:title" content="أثر | نظام الاستعلام عن جداول الامتحانات" />
@@ -21,6 +22,7 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>navigator.serviceWorker&&addEventListener("load",()=>navigator.serviceWorker.register("/sw.js"));</script>
   </body>
 </html>
 

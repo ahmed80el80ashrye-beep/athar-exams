@@ -1,0 +1,28 @@
+{
+  "name": "أثر | نظام الاستعلام عن جداول الامتحانات",
+  "short_name": "أثر الامتحانات",
+  "description": "استعلم عن جدول امتحاناتك النظرية ورقم لجنتك ومكانها برقم الجلوس — المعهد العالي للتعاون الزراعي بشبرا الخيمة 2026/2027.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffbf2",
+  "theme_color": "#0b6841",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMGI2ODQxIi8+CjxwYXRoIGQ9Ik0yNTYgMTU2Yy0zMC0yMi03MC0zMS0xMDgtMjgtMTIgMS0yMCAxMC0yMCAyMnYxOTBjMCAxMyAxMSAyMiAyNCAyMSAzMy0yIDY2IDUgOTIgMjMgNyA1IDE3IDUgMjQgMCAyNi0xOCA1OS0yNSA5Mi0yMyAxMyAxIDI0LTggMjQtMjFWMTUwYzAtMTItOC0yMS0yMC0yMi0zOC0zLTc4IDYtMTA4IDI4eiIgZmlsbD0iI2ZmZmJmMiIvPgo8cGF0aCBkPSJNMjU2IDE1NnYyMTYiIHN0cm9rZT0iIzBiNjg0MSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMTk2Yy0yNC0xNC01Mi0yMS03Ni0yMU0yNTYgMjQwYy0yNC0xNC01Mi0yMS03Ni0yMU0yNTYgMTk2YzI0LTE0IDUyLTIxIDc2LTIxTTI1NiAyNDBjMjQtMTQgNTItMjEgNzYtMjEiIHN0cm9rZT0iI2M4OWYzZiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+Cjwvc3ZnPg==",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMGI2ODQxIi8+CjxwYXRoIGQ9Ik0yNTYgMTU2Yy0zMC0yMi03MC0zMS0xMDgtMjgtMTIgMS0yMCAxMC0yMCAyMnYxOTBjMCAxMyAxMSAyMiAyNCAyMSAzMy0yIDY2IDUgOTIgMjMgNyA1IDE3IDUgMjQgMCAyNi0xOCA1OS0yNSA5Mi0yMyAxMyAxIDI0LTggMjQtMjFWMTUwYzAtMTItOC0yMS0yMC0yMi0zOC0zLTc4IDYtMTA4IDI4eiIgZmlsbD0iI2ZmZmJmMiIvPgo8cGF0aCBkPSJNMjU2IDE1NnYyMTYiIHN0cm9rZT0iIzBiNjg0MSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMTk2Yy0yNC0xNC01Mi0yMS03Ni0yMU0yNTYgMjQwYy0yNC0xNC01Mi0yMS03Ni0yMU0yNTYgMTk2YzI0LTE0IDUyLTIxIDc2LTIxTTI1NiAyNDBjMjQtMTQgNTItMjEgNzYtMjEiIHN0cm9rZT0iI2M4OWYzZiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+Cjwvc3ZnPg==",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

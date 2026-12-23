@@ -197,7 +197,7 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                   title="حفظ ملف PDF بنص حقيقي أصلي قابل للنسخ والتعديل في Word وAcrobat"
                 >
                   <Printer className="w-5 h-5 text-[#F0D58A] shrink-0" />
-                  <span className="whitespace-nowrap">طباعة / حفظ PDF</span>
+                  <span className="whitespace-nowrap text-[13.5px] sm:text-[15px]">حفظ PDF قابل للنسخ</span>
                 </button>
 
                 <button
