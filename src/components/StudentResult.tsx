@@ -176,11 +176,10 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="btn-3d-emerald w-full inline-flex items-center justify-center gap-2 font-extrabold text-[14px] sm:text-[15.5px] px-3.5 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
-                  title="حفظ ملف PDF بنص حقيقي أصلي قابل للنسخ والتعديل في Word وAcrobat"
+                  className="btn-3d-emerald w-full inline-flex items-center justify-center font-extrabold text-[14px] sm:text-[16px] px-3 py-3.5 rounded-2xl cursor-pointer min-h-[54px]"
+                  title="تحميل PDF"
                 >
-                  <Printer className="w-5 h-5 text-[#F0D58A] shrink-0" />
-                  <span className="whitespace-nowrap">حفظ PDF قابل للنسخ</span>
+                  <span className="whitespace-nowrap">تحميل PDF</span>
                 </button>
 
                 <button
@@ -195,11 +194,6 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                   )}
                   <span className="whitespace-nowrap">{copied ? 'تم النسخ' : 'مشاركة'}</span>
                 </button>
-              </div>
-
-              <div className="flex items-center justify-center gap-1.5 text-[12.5px] font-bold text-[#0B6841] bg-[#F0F6F2] py-1.5 px-3 rounded-xl border border-[#D5E3D8]">
-                <Check className="w-4 h-4 text-[#0B6841] stroke-[3]" />
-                <span>مستند A4 رسمي بنص أصلي قابل للنسخ والتعديل والبحث</span>
               </div>
             </div>
           </div>
@@ -255,8 +249,8 @@ export const StudentResult: React.FC<StudentResultProps> = ({
               <dt className="print-meta-dt text-[12px] sm:text-[13px] font-semibold text-[#F6E1A1] mb-1">
                 {result.sectionRangeLabel ? 'الأقسام' : 'رقم القسم'}
               </dt>
-              <dd className="print-meta-dd font-mono-num font-extrabold text-[20px] sm:text-[22px] text-white leading-[1.45]">
-                {sectionText}
+              <dd className="print-meta-dd font-mono-num font-extrabold text-[19px] sm:text-[21px] text-white leading-[1.45]">
+                {result.sectionRangeLabel ? `الأقسام (${sectionText})` : `قسم (${sectionText})`}
               </dd>
             </div>
           </dl>
