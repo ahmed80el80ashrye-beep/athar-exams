@@ -149,7 +149,15 @@ export const StudentResult: React.FC<StudentResultProps> = ({
                   <p className="hidden print:block print-seat-label print-student-label">
                     اسم الطالب
                   </p>
-                  <p className="print-student-name-text text-[20px] sm:text-[23px] font-extrabold text-[#042013] leading-[1.45]">
+                  <p
+                    className={`print-student-name-text font-extrabold text-[#042013] leading-[1.45] ${
+                      result.studentName.length > 42
+                        ? 'text-[16.5px] sm:text-[19px]'
+                        : result.studentName.length > 30
+                          ? 'text-[18px] sm:text-[21px]'
+                          : 'text-[20px] sm:text-[23px]'
+                    }`}
+                  >
                     {result.studentName}
                   </p>
                 </div>

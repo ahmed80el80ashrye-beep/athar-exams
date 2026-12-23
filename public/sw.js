@@ -1,6 +1,6 @@
 /* أثر — العمل بدون إنترنت
    غيّر VERSION فقط عند الحاجة لإجبار تحديث كامل للكاش. */
-const VERSION = "athar-v11";
+const VERSION = "athar-v12";
 const CACHE = "athar-" + VERSION;
 
 /* الملفات التي يجب أن تكون محفوظة قبل أول فتح بدون إنترنت */

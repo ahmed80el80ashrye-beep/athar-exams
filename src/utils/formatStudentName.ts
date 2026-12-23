@@ -610,10 +610,17 @@ export function formatStudentName(rawName: string | undefined): string | undefin
     }
   }
 
-  // Group logical compound names so we never cut inside عبد الله / أبو العلا / صلاح الدين
+  // Group logical compound names (عبد ...، أبو ...، ... الله، ... الدين، سيد أحمد)
   const units = groupCompoundUnits(normalizedTokens);
 
-  // Cap strictly to 4 logical name parts (رباعي)
-  const quadUnits = units.slice(0, 4);
-  return quadUnits.join(' ');
+  // Remove consecutive duplicate logical name units (e.g. "محمد محمد" -> "محمد")
+  // without truncating any part of the full name
+  const dedupedUnits: string[] = [];
+  for (const unit of units) {
+    if (dedupedUnits.length === 0 || dedupedUnits[dedupedUnits.length - 1] !== unit) {
+      dedupedUnits.push(unit);
+    }
+  }
+
+  return dedupedUnits.join(' ');
 }
